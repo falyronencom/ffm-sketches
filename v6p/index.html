@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabric's — подбор полос для первого экрана</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#131110">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="assets/brand/logo_black.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v6p.css">
+</head>
+<body id="top">
+
+<header class="hd">
+  <a class="logo" href="#top"><img src="assets/brand/logo_white.svg" alt="Fabric's"></a>
+  <p class="hd-n">Примерочная полос</p>
+</header>
+
+<main class="hero" id="hero">
+  <div class="hero-tx" id="hero-tx">
+    <p class="kick">Fabric's · ткани и экокожа для мебели</p>
+    <h1 class="h1">Шоурум тканей</h1>
+    <p class="lead">54&nbsp;коллекции и&nbsp;861&nbsp;оттенок: велюр, шенилл, рогожка, экокожа, замша, искусственный мех и&nbsp;премиум. Для&nbsp;дома, офиса и&nbsp;HoReCa.</p>
+
+    <section class="kit" aria-labelledby="kit-h">
+      <h2 class="kit-h" id="kit-h">Примерочная полос</h2>
+      <p class="kit-p">Нажмите на&nbsp;полосу и&nbsp;выберите ткань. Когда понравится, скопируйте список и&nbsp;пришлите его мне. Вариант на&nbsp;сайте при этом не&nbsp;меняется.</p>
+      <div class="kit-a">
+        <button class="btn solid" id="copy" type="button">Скопировать список</button>
+        <button class="btn" id="by-color" type="button">Разложить по&nbsp;цвету</button>
+        <button class="btn" id="reset" type="button">Вернуть как было</button>
+      </div>
+      <p class="kit-c">Полос на&nbsp;экране
+        <button type="button" id="less" aria-label="Убрать последнюю полосу">−</button><b id="count">9</b><button type="button" id="more" aria-label="Добавить полосу">+</button>
+      </p>
+      <p class="kit-s" id="status" role="status" hidden></p>
+      <textarea class="kit-t" id="list" readonly rows="9" aria-label="Список полос" hidden></textarea>
+      <p class="fine">Фото в&nbsp;полосах взяты из&nbsp;каталога, поэтому вблизи они мягче, чем будут на&nbsp;сайте.</p>
+    </section>
+  </div>
+
+  <div class="curtain" id="curtain" role="group" aria-label="Полосы тканей"></div>
+
+  <aside class="pick" id="pick" aria-labelledby="pick-t" hidden>
+    <div class="pick-h">
+      <div>
+        <p class="kick" id="pick-t"></p>
+        <p class="pick-now" id="pick-now"></p>
+      </div>
+      <button class="pick-x" id="pick-x" type="button" aria-label="Закрыть выбор ткани">×</button>
+    </div>
+    <div class="pick-m">
+      <button type="button" class="mini-b" id="move-l"><span aria-hidden="true">←</span> Левее</button>
+      <button type="button" class="mini-b" id="move-r">Правее <span aria-hidden="true">→</span></button>
+      <button type="button" class="mini-b" id="mode" hidden></button>
+      <button type="button" class="mini-b" id="drop">Убрать полосу</button>
+    </div>
+    <label class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Название или номер: Brabus 25" autocomplete="off" aria-label="Поиск ткани"></label>
+    <div class="types" id="types" role="group" aria-label="Вид ткани"></div>
+    <div class="chips" id="chips" role="group" aria-label="Цвет"></div>
+    <p class="pick-s" id="pick-s" role="status"></p>
+    <div class="pick-l" id="pick-l" tabindex="-1"></div>
+    <div class="pick-f"><button class="btn solid" id="pick-ok" type="button">Готово</button></div>
+  </aside>
+</main>
+
+<script src="../shared/collections.js"></script>
+<script src="../shared/photo-updates-data.js"></script>
+<script src="../shared/photo-updates.js"></script>
+<script src="v6p.js"></script>
+</body>
+</html>

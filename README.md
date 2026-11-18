@@ -4,4 +4,6 @@
 
 Все шесть вариантов на одной странице: https://falyronencom.github.io/ffm-sketches/review.html
 
+Рабочая страница к варианту 6 — подбор тканей для полос первого экрана: https://falyronencom.github.io/ffm-sketches/v6p/
+
 Это наброски, а не готовый дизайн. Фото и данные — из открытого каталога catalog.ffm.by.
