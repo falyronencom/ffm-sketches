@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabric's — мебельные ткани</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#131110">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="assets/brand/logo_black.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/selection.css">
+<link rel="stylesheet" href="v7.css">
+</head>
+<body data-ffm-variant="v7" id="top">
+
+<header class="hd" id="site-top">
+  <a class="logo" href="#top"><img src="assets/brand/logo_white.svg" alt="Fabric's"></a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#catalog">Каталог</a>
+    <a href="#colour">Цвета</a>
+    <a href="#tasks">Подбор</a>
+    <a href="#samples">Где купить</a>
+    <a href="#partners">Мебельщикам</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" href="#catalog" data-focus-search aria-label="Поиск ткани"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+    <a class="dealer" href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков." aria-label="Вход для дилеров"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Вход для дилеров</span></a>
+    <a class="mine" href="#samples-board" data-samples>Мои образцы <span data-sample-count>0</span></a>
+    <button class="tool menu-b" id="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-tx">
+    <p class="kick">Fabric's · ткани и экокожа для мебели</p>
+    <h1 class="h1">Шоурум тканей</h1>
+    <p class="lead">54&nbsp;коллекции и&nbsp;861&nbsp;оттенок: велюр, шенилл, рогожка, экокожа, замша, искусственный мех и&nbsp;премиум. Для&nbsp;дома, офиса и&nbsp;HoReCa.</p>
+    <div class="acts"><a class="btn solid" href="#catalog">Каталог</a><a class="btn" href="#tasks">Подобрать ткань</a></div>
+  </div>
+  <div class="curtain" id="curtain" aria-label="Ткани Fabric's">
+    <a class="sl" href="#collection" data-collection="Lucky" data-shade="6"><img src="assets/slices/lucky.jpg" alt="Ткань Lucky"><span class="sl-n"><b>Lucky</b><em>шенилл</em></span></a>
+    <a class="sl" href="#collection" data-collection="Brabus" data-shade="14"><img src="assets/slices/brabus.jpg" alt="Велюр Brabus"><span class="sl-n"><b>Brabus</b><em>велюр</em></span></a>
+    <a class="sl" href="#collection" data-collection="Betsy" data-shade="003"><img src="assets/slices/betsy.jpg" alt="Букле Betsy"><span class="sl-n"><b>Betsy</b><em>шенилл</em></span></a>
+    <a class="sl" href="#collection" data-collection="Onyx" data-shade="15"><img src="assets/slices/onyx.jpg" alt="Велюр Onyx" style="object-position:62% center"><span class="sl-n"><b>Onyx</b><em>велюр</em></span></a>
+    <a class="sl" href="#collection" data-collection="Comfort FL" data-shade="200"><img src="assets/slices/comfort.jpg" alt="Ткань Comfort FL"><span class="sl-n"><b>Comfort FL</b><em>шенилл</em></span></a>
+    <a class="sl" href="#collection" data-collection="Eleganza" data-shade="7"><img src="../shared/assets/VboSdZbS9iO.jpg" alt="Ткань Eleganza"><span class="sl-n"><b>Eleganza</b><em>премиум</em></span></a>
+    <a class="sl" href="#collection" data-collection="Favorit FL"><img src="assets/slices/favorit.jpg" alt="Ткань Favorit FL"><span class="sl-n"><b>Favorit FL</b><em>шенилл</em></span></a>
+    <a class="sl" href="#collection" data-collection="Elisse" data-shade="042"><img src="assets/slices/elisse.jpg" alt="Велюр Elisse"><span class="sl-n"><b>Elisse</b><em>велюр</em></span></a>
+    <a class="sl" href="#collection" data-collection="Festa"><img src="assets/slices/festa.jpg" alt="Ткань Festa"><span class="sl-n"><b>Festa</b><em>шенилл</em></span></a>
+  </div>
+</section>
+
+<section class="colour" id="colour">
+  <div class="colour-tx">
+    <p class="kick">Выбор по цвету</p>
+    <h2 class="h2" id="chair-h">Кресло из оттенков</h2>
+    <p class="lead" id="chair-lead"></p>
+    <div class="cl-list" id="chair-colors" role="group" aria-label="Цвет ткани"></div>
+    <p class="more"><a class="btn" href="#catalog" id="chair-all"></a></p>
+  </div>
+  <div class="colour-fig">
+    <div class="kind" id="chair-kind" role="group" aria-label="Вид блока">
+      <span>Два вида на выбор:</span>
+      <button type="button" data-kind="a" aria-pressed="true">Кресло из квадратов</button>
+      <button type="button" data-kind="b" aria-pressed="false">Диван из полос</button>
+    </div>
+    <div class="stage" id="chair-fig"></div>
+    <p class="cl-name" id="chair-name" role="status"></p>
+  </div>
+</section>
+
+<section class="cat" id="catalog">
+  <div class="cat-head">
+    <div>
+      <p class="kick">Каталог</p>
+      <h2 class="h2">54&nbsp;коллекции,<br>861&nbsp;оттенок</h2>
+    </div>
+    <div class="finder">
+      <form class="find" id="find-form" role="search">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="find-q" type="search" placeholder="Название или номер: Brabus 25" aria-label="Название коллекции или номер оттенка" autocomplete="off">
+      </form>
+      <div class="chips" id="chips" role="group" aria-label="Цвет ткани"></div>
+      <p class="find-state" id="find-state" role="status"></p>
+    </div>
+  </div>
+  <div id="rails"></div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="sec-h"><p class="kick">Ткани в мебели</p><h2 class="h2">Как ткань выглядит в&nbsp;деле</h2></div>
+  <div class="rooms-g">
+    <a class="room r1" href="#collection" data-collection="Brabus" data-shade="14"><img src="assets/room/brabus.jpg" alt="Диван в велюре Brabus" loading="lazy" decoding="async"><span><b>Brabus</b>диван, велюр</span></a>
+    <a class="room r2" href="#collection" data-collection="Betsy" data-shade="003"><img src="assets/room/betsy.jpg" alt="Стулья в ткани Betsy" loading="lazy" decoding="async"><span><b>Betsy</b>стулья, шенилл</span></a>
+    <a class="room r3" href="#collection" data-collection="Favorit FL"><img src="assets/room/favorit.jpg" alt="Кресло в ткани Favorit FL" loading="lazy" decoding="async" style="object-position:center 40%"><span><b>Favorit FL</b>кресло, шенилл</span></a>
+    <a class="room r4" href="#collection" data-collection="Comfort FL" data-shade="200"><img src="assets/room/comfort.jpg" alt="Диван в ткани Comfort FL" loading="lazy" decoding="async"><span><b>Comfort FL</b>диван, шенилл</span></a>
+  </div>
+</section>
+
+<section class="tasks" id="tasks">
+  <div class="tasks-ph"><img src="assets/room/tasks.jpg" alt="Кресло и веер образцов тканей Fabric's" loading="lazy" decoding="async"></div>
+  <div class="tasks-tx">
+    <p class="kick">Подбор ткани</p>
+    <h2 class="h2">Под вашу задачу</h2>
+    <div class="task-l">
+      <a class="task" href="#catalog"><img class="ico" src="assets/icons/f26.svg" alt=""><span class="task-t"><b>Дом с кошкой или собакой</b><span>Ткани с антивандальным покрытием</span></span><em>12 коллекций</em></a>
+      <a class="task" href="#catalog"><img class="ico" src="assets/icons/f31.svg" alt=""><span class="task-t"><b>Кафе, ресторан, офис</b><span>Для коммерческого использования, от 100&nbsp;000 циклов</span></span><em>19 коллекций</em></a>
+      <a class="task" href="#catalog"><img class="ico" src="assets/icons/f3.svg" alt=""><span class="task-t"><b>Детская и семья</b><span>Легко отмыть, не вызывает аллергии</span></span><em>27 коллекций</em></a>
+      <a class="task" href="#catalog"><img class="ico" src="assets/icons/f35.svg" alt=""><span class="task-t"><b>Солнечная комната, веранда</b><span>Устойчивы к ультрафиолету — не выгорают</span></span><em>6 коллекций</em></a>
+    </div>
+    <p class="more"><a class="btn" href="#tasks" data-say="Подбор за три вопроса: «Где будет мебель», «Что важно», «Какая ткань». В этом демо он пока не работает.">Подобрать за 3 вопроса <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="deal" id="samples">
+  <div class="deal-c">
+    <p class="kick">Где купить</p>
+    <h2 class="h2">Посмотреть образцы вживую</h2>
+    <p class="lead">Образцы всех коллекций — у 8 дилеров в разных областях Беларуси. Покажем ближайшего.</p>
+    <div class="acts"><a class="btn solid" href="#dealers" data-say="Карта дилеров с адресами появится на новом сайте."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Найти дилера</a></div>
+  </div>
+  <div class="deal-c part" id="partners">
+    <p class="kick">Партнёрство</p>
+    <h3 class="h3">Мебельным фабрикам</h3>
+    <p class="lead">Поставки рулонами, образцы и презентации коллекций. Скоро — кабинет дилера: наличие на складе и заказ без звонков.</p>
+    <div class="acts">
+      <a class="btn" href="#partners" data-say="Форма для мебельных фабрик появится на новом сайте.">Стать партнёром</a>
+      <a class="lnk" href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Вход для дилеров</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr" id="contacts">
+  <a class="logo" href="#top"><img src="assets/brand/logo_white.svg" alt="Fabric's"></a>
+  <div class="fcols">
+    <div><b>Каталог</b><a href="#rail-1">Велюр</a><a href="#rail-2">Шенилл</a><a href="#rail-3">Премиум</a><a href="#rail-4">Экокожа</a><a href="#rail-5">Рогожка</a><a href="#rail-6">Замша</a><a href="#rail-7">Искусственный мех</a></div>
+    <div><b>Покупателям</b><a href="#colour">Выбор по цвету</a><a href="#tasks">Подбор ткани</a><a href="#samples">Где купить</a><a href="#partners">Мебельщикам</a><a href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков.">Вход для дилеров</a></div>
+    <div><b>Контакты</b><a href="mailto:info@ffm.by">info@ffm.by</a><a href="tel:+375296259965">+375 29 625 99 65</a></div>
+  </div>
+  <p class="fine">Набросок интерфейса · данные открытого каталога ffm.by на&nbsp;26.10.2026 · фото тканей — Fabric's · интерьеры сгенерированы: диван в&nbsp;Brabus, ресторан вокруг настоящих стульев Betsy, диван в&nbsp;Comfort FL; ткани крупным планом, кресло в&nbsp;Favorit FL и&nbsp;кресло с&nbsp;образцами — настоящие фото</p>
+  <p class="fine plain">Это демо главной страницы. Каталог, коллекции, выбор по цвету и&nbsp;подборка образцов работают, заказ появится на новом сайте.</p>
+</footer>
+
+<aside class="mobile-menu" id="mobile-menu" aria-label="Навигация" role="dialog" aria-modal="true" hidden>
+  <button class="menu-close" type="button" aria-label="Закрыть меню">×</button>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="#colour">Выбор по цвету</a>
+    <a href="#tasks">Подбор ткани</a>
+    <a href="#samples">Где купить</a>
+    <a href="#partners">Мебельщикам</a>
+    <a href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков.">Вход для дилеров</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</aside>
+
+<script src="../shared/collections.js"></script>
+<script src="../shared/photo-updates-data.js"></script>
+<script src="../shared/photo-updates.js"></script>
+<script src="../shared/selection.js"></script>
+<script src="chair-data.js"></script>
+<script src="v7.js"></script>
+</body>
+</html>
