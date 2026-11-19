@@ -77,7 +77,8 @@
   try { stored = localStorage.getItem(KEY); } catch { /* нет доступа к памяти браузера */ }
   let strips = read(location.hash.slice(1)) || read(stored) || read(DEFAULT);
   let edit = -1, undo = null;
-  const f = { q: '', type: 'all', color: 'all', open: null };
+  let fresh = -1;   // номер только что добавленной полосы: она один раз появляется с движением
+  const f ={ q: '', type: 'all', color: 'all', open: null };
 
   const curtain = $('#curtain'), pick = $('#pick'), pickL = $('#pick-l'), status = $('#status'), listBox = $('#list');
   // на компьютере листается список тканей, на телефоне — вся панель целиком
@@ -95,10 +96,12 @@
   function renderCurtain() {
     curtain.innerHTML = strips.map((st, i) => {
       const p = photo(st), c = col(st);
-      return `<button type="button" class="sl${i === edit ? ' edit' : ''}" data-i="${i}" style="--dl:${(0.15 + i * 0.07).toFixed(2)}s" aria-label="Полоса ${i + 1}: ${esc(title(st))}. Заменить ткань">`
+      // st.n — полосу добавили кнопкой «+» и ткань для неё ещё не выбирали; в адрес страницы пометка не пишется
+      return `<button type="button" class="sl${i === edit ? ' edit' : ''}${st.n ? ' new' : ''}${i === fresh ? ' fresh' : ''}" data-i="${i}" style="--dl:${(0.15 + i * 0.07).toFixed(2)}s" aria-label="Полоса ${i + 1}${st.n ? ', новая' : ''}: ${esc(title(st))}. Заменить ткань">`
         + `<img src="${esc(p.url)}" alt=""${p.pos ? ` style="object-position:${p.pos}"` : ''} draggable="false">`
-        + `<span class="sl-i">${i + 1}</span><span class="sl-n"><b>${esc(c.name)}</b><em>${esc((st.s ? st.s + ' · ' : '') + c.cat.toLowerCase())}</em></span></button>`;
+        + `<span class="sl-i">${i + 1}</span>${st.n ? '<span class="sl-new">новая</span>' : ''}<span class="sl-n"><b>${esc(c.name)}</b><em>${esc((st.s ? st.s + ' · ' : '') + c.cat.toLowerCase())}</em></span></button>`;
     }).join('');
+    fresh = -1;
     countEl.textContent = strips.length;
     less.disabled = strips.length <= MIN;
     more.disabled = strips.length >= MAX;
@@ -164,10 +167,11 @@
     mode.textContent = st.m === 'f' ? 'Показать со складками' : 'Показать гладко';
     $$('.col', pickL).forEach(el => el.classList.toggle('cur', el.dataset.col === st.c));
     $$('.sh', pickL).forEach(el => el.setAttribute('aria-pressed', String(el.dataset.c === st.c && el.dataset.s === st.s)));
-    $$('.sl', curtain).forEach((el, i) => el.classList.toggle('edit', i === edit));
+    $$('.sl', curtain).forEach((el, i) => { el.classList.toggle('edit', i === edit); el.classList.toggle('new', !!strips[i].n); });
   }
   function openPick(i) {
     edit = i;
+    delete strips[i].n;   // для новой полосы открыли выбор — пометка «новая» больше не нужна
     f.open = strips[i].c;
     body.classList.add('editing');
     pick.hidden = false;
@@ -249,12 +253,20 @@
 
   // блок под заголовком: число полос, порядок по цвету, возврат, список
   less.addEventListener('click', () => {
-    if (strips.length > MIN) change(strips.slice(0, -1), `Убрал последнюю полосу «${title(strips[strips.length - 1])}».`);
+    if (strips.length > MIN) change(strips.slice(0, -1), `Убрал полосу ${strips.length} «${title(strips[strips.length - 1])}», она была крайней справа.`);
   });
+  // Новая полоса остаётся на первом экране с пометкой «новая». Выбор ткани открывается, только когда на полосу нажали:
+  // иначе не видно, что именно добавилось.
   more.addEventListener('click', () => {
     if (strips.length >= MAX) return;
-    change([...strips, { ...strips[strips.length - 1] }], 'Добавил полосу справа. Выберите для неё ткань.');
-    openPick(strips.length - 1);
+    fresh = strips.length;
+    change([...strips, { ...strips[strips.length - 1], n: true }],
+      `Добавил полосу ${strips.length + 1}, она крайняя справа. Пока в ней та же ткань, что в соседней: нажмите на полосу и выберите другую.`);
+    // телефон: полосы листаются вбок и могут быть выше экрана — показываем новую (один раз, по нажатию)
+    const how = doc.classList.contains('motion') ? 'smooth' : 'auto';
+    curtain.scrollTo({ left: curtain.scrollWidth, behavior: how });
+    const r = curtain.getBoundingClientRect(), top = $('.hd')?.getBoundingClientRect().bottom || 0;
+    if (Math.min(r.bottom, innerHeight) - Math.max(r.top, top) < r.height * .6) scrollBy({ top: r.top - top, behavior: how });
   });
   const ORDER = COLORS.map(c => c[0]);
   const lab = st => {   // цвет полосы: у оттенка — свой, у коллекции целиком — средний по её оттенкам
