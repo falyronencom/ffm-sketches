@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/selection.css">
-<link rel="stylesheet" href="v7.css">
+<link rel="stylesheet" href="v7.css?v=1211">
 </head>
 <body data-ffm-variant="v7" id="top">
 
@@ -90,12 +90,36 @@
 </section>
 
 <section class="rooms" id="rooms">
-  <div class="sec-h"><p class="kick">Ткани в мебели</p><h2 class="h2">Как ткань выглядит в&nbsp;деле</h2></div>
-  <div class="rooms-g">
-    <a class="room r1" href="#collection" data-collection="Brabus" data-shade="14"><img src="assets/room/brabus.jpg" alt="Диван в велюре Brabus" loading="lazy" decoding="async"><span><b>Brabus</b>диван, велюр</span></a>
-    <a class="room r2" href="#collection" data-collection="Betsy" data-shade="003"><img src="assets/room/betsy.jpg" alt="Стулья в ткани Betsy" loading="lazy" decoding="async"><span><b>Betsy</b>стулья, шенилл</span></a>
-    <a class="room r3" href="#collection" data-collection="Favorit FL"><img src="assets/room/favorit.jpg" alt="Кресло в ткани Favorit FL" loading="lazy" decoding="async" style="object-position:center 40%"><span><b>Favorit FL</b>кресло, шенилл</span></a>
-    <a class="room r4" href="#collection" data-collection="Comfort FL" data-shade="200"><img src="assets/room/comfort.jpg" alt="Диван в ткани Comfort FL" loading="lazy" decoding="async"><span><b>Comfort FL</b>диван, шенилл</span></a>
+  <div class="show" id="show" role="group" aria-roledescription="слайд-шоу" aria-label="Ткани в мебели">
+    <div class="show-tx">
+      <p class="kick">Ткани в мебели</p>
+      <h2 class="h2">Как ткань выглядит в&nbsp;деле</h2>
+      <div class="show-cap" id="show-cap"><p class="show-name"><b>Brabus</b><span>диван, велюр</span></p><a class="btn" href="#collection" data-collection="Brabus">Открыть коллекцию</a></div>
+    </div>
+    <div class="show-v">
+      <div class="show-t" id="show-track">
+        <a class="slide on" href="#collection" data-collection="Brabus" data-name="Brabus" data-sub="диван, велюр"><img src="assets/show/brabus.webp" srcset="assets/show/brabus-900.webp 900w, assets/show/brabus.webp 1800w" loading="lazy" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Диван в ткани Brabus" decoding="async"><span class="slide-n"><b>Brabus</b>диван, велюр</span></a>
+        <a class="slide" href="#collection" data-collection="Onyx" data-name="Onyx" data-sub="диван, велюр"><img data-src="assets/show/onyx.webp" data-set="assets/show/onyx-900.webp 900w, assets/show/onyx.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Диван в ткани Onyx" decoding="async"><span class="slide-n"><b>Onyx</b>диван, велюр</span></a>
+        <a class="slide" href="#collection" data-collection="Festa" data-name="Festa" data-sub="угловой диван, шенилл"><img data-src="assets/show/festa-corner.webp" data-set="assets/show/festa-corner-900.webp 900w, assets/show/festa-corner.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Угловой диван в ткани Festa" decoding="async"><span class="slide-n"><b>Festa</b>угловой диван, шенилл</span></a>
+        <a class="slide" href="#collection" data-collection="Soho" data-name="Soho" data-sub="кресло, велюр"><img data-src="assets/show/soho.webp" data-set="assets/show/soho-900.webp 900w, assets/show/soho.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Кресло в ткани Soho" decoding="async"><span class="slide-n"><b>Soho</b>кресло, велюр</span></a>
+        <a class="slide" href="#collection" data-collection="Palma" data-name="Palma" data-sub="угловой диван, шенилл"><img data-src="assets/show/palma.webp" data-set="assets/show/palma-900.webp 900w, assets/show/palma.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Угловой диван в ткани Palma" decoding="async"><span class="slide-n"><b>Palma</b>угловой диван, шенилл</span></a>
+        <a class="slide" href="#collection" data-collection="Elisse" data-name="Elisse" data-sub="кресло, велюр"><img data-src="assets/show/elisse.webp" data-set="assets/show/elisse-900.webp 900w, assets/show/elisse.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Кресло в ткани Elisse" decoding="async"><span class="slide-n"><b>Elisse</b>кресло, велюр</span></a>
+        <a class="slide" href="#rooms" data-say="Ткани Picasso в нынешнем каталоге нет. Наличие подскажет менеджер." data-name="Picasso" data-sub="диван"><img data-src="assets/show/picasso.webp" data-set="assets/show/picasso-900.webp 900w, assets/show/picasso.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Диван в ткани Picasso" decoding="async"><span class="slide-n"><b>Picasso</b>диван</span></a>
+        <a class="slide" href="#collection" data-collection="Sky" data-name="Sky" data-sub="стул, шенилл"><img data-src="assets/show/sky.webp" data-set="assets/show/sky-900.webp 900w, assets/show/sky.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Стул в ткани Sky" decoding="async"><span class="slide-n"><b>Sky</b>стул, шенилл</span></a>
+        <a class="slide" href="#collection" data-collection="Festa" data-name="Festa" data-sub="модульный диван, шенилл"><img data-src="assets/show/festa.webp" data-set="assets/show/festa-900.webp 900w, assets/show/festa.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Модульный диван в ткани Festa" decoding="async"><span class="slide-n"><b>Festa</b>модульный диван, шенилл</span></a>
+        <a class="slide" href="#collection" data-collection="Tiffany" data-name="Tiffany" data-sub="диван, велюр"><img data-src="assets/show/tiffany.webp" data-set="assets/show/tiffany-900.webp 900w, assets/show/tiffany.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Диван в ткани Tiffany" decoding="async"><span class="slide-n"><b>Tiffany</b>диван, велюр</span></a>
+        <a class="slide" href="#collection" data-collection="Festa" data-name="Festa" data-sub="стул, шенилл"><img data-src="assets/show/festa-chair.webp" data-set="assets/show/festa-chair-900.webp 900w, assets/show/festa-chair.webp 1800w" sizes="(min-width:900px) 72vw, 88vw" width="1800" height="1200" alt="Стул в ткани Festa" decoding="async"><span class="slide-n"><b>Festa</b>стул, шенилл</span></a>
+      </div>
+    </div>
+    <div class="show-c">
+      <div class="ticks" id="show-ticks"></div>
+      <p class="show-k"><b id="show-now">1</b>&thinsp;/&thinsp;11</p>
+      <div class="show-a">
+        <button class="show-p" type="button" id="show-pause" aria-label="Остановить показ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" data-step="-1" aria-label="Предыдущее фото"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-step="1" aria-label="Следующее фото"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -139,7 +163,7 @@
     <div><b>Покупателям</b><a href="#colour">Выбор по цвету</a><a href="#tasks">Подбор ткани</a><a href="#samples">Где купить</a><a href="#partners">Мебельщикам</a><a href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков.">Вход для дилеров</a></div>
     <div><b>Контакты</b><a href="mailto:info@ffm.by">info@ffm.by</a><a href="tel:+375296259965">+375 29 625 99 65</a></div>
   </div>
-  <p class="fine">Набросок интерфейса · данные открытого каталога ffm.by на&nbsp;26.10.2026 · фото тканей — Fabric's · интерьеры сгенерированы: диван в&nbsp;Brabus, ресторан вокруг настоящих стульев Betsy, диван в&nbsp;Comfort FL; ткани крупным планом, кресло в&nbsp;Favorit FL и&nbsp;кресло с&nbsp;образцами — настоящие фото</p>
+  <p class="fine">Набросок интерфейса · данные открытого каталога ffm.by на&nbsp;26.10.2026 · фото тканей — Fabric's · в&nbsp;слайд-шоу мебель и&nbsp;ткань настоящие, комнаты вокруг нарисованы</p>
   <p class="fine plain">Это демо главной страницы. Каталог, коллекции, выбор по цвету и&nbsp;подборка образцов работают, заказ появится на новом сайте.</p>
 </footer>
 
@@ -161,6 +185,6 @@
 <script src="../shared/photo-updates.js"></script>
 <script src="../shared/selection.js"></script>
 <script src="chair-data.js"></script>
-<script src="v7.js"></script>
+<script src="v7.js?v=1211"></script>
 </body>
 </html>

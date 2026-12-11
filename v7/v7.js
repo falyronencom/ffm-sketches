@@ -229,7 +229,74 @@
     io.observe(el);
   });
   reveal('.cat-head > *', 0.1, 2); reveal('.rail-h'); reveal('.sec-h');
-  reveal('.room', 0.08, 4); reveal('.colour-tx > *', 0.07, 5); reveal('.tasks-ph'); reveal('.tasks-tx > *', 0.07, 4); reveal('.deal-c > *', 0.07, 4);
+  reveal('.show-v'); reveal('.colour-tx > *', 0.07, 5); reveal('.tasks-ph'); reveal('.tasks-tx > *', 0.07, 4); reveal('.deal-c > *', 0.07, 4);
+
+  // слайд-шоу мебели: на компьютере кадры сменяют друг друга сами, на телефоне их листают пальцем
+  const show = $('#show');
+  if (show) {
+    const track = $('#show-track'), slides = $$('.slide', track), cap = $('#show-cap'), ticks = $('#show-ticks'), pause = $('#show-pause');
+    const wide = matchMedia('(min-width:900px)');
+    let at = 0, playing = !reduced.matches, seen = false, over = false, turn = 0;
+    ticks.innerHTML = slides.map((s, k) => `<button class="tick" type="button" aria-label="Фото ${k + 1}: ${esc(s.dataset.name)}, ${esc(s.dataset.sub)}"></button>`).join('');
+    const load = k => {
+      const img = $('img', slides[(k + slides.length) % slides.length]);
+      if (img.dataset.src) { img.srcset = img.dataset.set; img.src = img.dataset.src; delete img.dataset.src; }
+      return img;
+    };
+    const state = () => {
+      show.classList.toggle('stopped', !playing);
+      show.classList.toggle('playing', playing && wide.matches);
+      show.classList.toggle('run', playing && wide.matches && seen && !over && !document.hidden && !$('dialog[open]'));
+      pause.setAttribute('aria-label', playing ? 'Остановить показ' : 'Продолжить показ');
+    };
+    const mark = () => {
+      [...ticks.children].forEach((b, k) => { b.classList.toggle('on', k === at); if (k === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      $('#show-now').textContent = at + 1;
+    };
+    const caption = () => {
+      const s = slides[at], a = $('a', cap);
+      $('b', cap).textContent = s.dataset.name;
+      $('.show-name span', cap).textContent = s.dataset.sub;
+      for (const key of ['collection', 'say']) { if (s.dataset[key]) a.dataset[key] = s.dataset[key]; else delete a.dataset[key]; }
+      a.textContent = s.dataset.collection ? 'Открыть коллекцию' : 'Уточнить наличие';
+      cap.classList.remove('sw');
+    };
+    async function go(k) {
+      k = (k + slides.length) % slides.length;
+      if (!wide.matches) { const s = slides[k]; load(k); track.scrollTo({ left: s.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: reduced.matches ? 'auto' : 'smooth' }); return; }
+      const mine = ++turn, img = load(k);
+      // ждём картинку, но не дольше трёх секунд
+      await Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+      if (mine !== turn) return;
+      slides[at].classList.remove('on');
+      at = k;
+      slides[at].classList.add('on');
+      mark();
+      cap.classList.add('sw');
+      setTimeout(caption, reduced.matches ? 0 : 320);
+      load(at + 1);
+    }
+    ticks.addEventListener('animationend', e => { if (e.target.classList.contains('on')) go(at + 1); });
+    ticks.addEventListener('click', e => { const k = [...ticks.children].indexOf(e.target.closest('.tick')); if (k >= 0) go(k); });
+    $$('[data-step]', show).forEach(b => b.addEventListener('click', () => go(at + +b.dataset.step)));
+    pause.addEventListener('click', () => { playing = !playing; state(); });
+    show.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft') go(at - 1); });
+    // мышь над подписью и кнопками — показ ждёт; над самим фото идёт дальше
+    const calm = [cap, $('.show-c', show)];
+    calm.forEach(el => { el.addEventListener('mouseenter', () => { over = true; state(); }); el.addEventListener('mouseleave', () => { over = false; state(); }); });
+    show.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { over = true; state(); } });
+    show.addEventListener('focusout', () => { over = calm.some(el => el.matches(':hover')); state(); });
+    document.addEventListener('visibilitychange', state);
+    wide.addEventListener('change', () => { track.scrollLeft = 0; slides.forEach((s, k) => s.classList.toggle('on', k === at)); mark(); caption(); state(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { load(at); load(at + 1); } state(); }, { threshold: 0.35 }).observe(show);
+    // телефон: какой кадр сейчас на экране, говорит сам браузер
+    const swipe = new IntersectionObserver(list => list.forEach(e => {
+      if (wide.matches || !e.isIntersecting) return;
+      at = slides.indexOf(e.target); load(at); load(at + 1); mark();
+    }), { root: track, threshold: 0.6 });
+    slides.forEach(s => swipe.observe(s));
+    mark(); caption(); state();
+  }
 
   // меню на телефоне
   const menu = $('#mobile-menu'), menuButton = $('#menu-button');
