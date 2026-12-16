@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/selection.css">
-<link rel="stylesheet" href="v7.css?v=1211">
+<link rel="stylesheet" href="v7.css?v=1215e">
+<script>/* фон сайта (демо настройки кабинета): ставим до отрисовки, чтобы не мигал */try{const f=new URLSearchParams(location.search).get('fon')||localStorage.getItem('ffm-v7-fon');if(f==='white'||f==='green')document.documentElement.dataset.fon=f}catch(e){}</script>
 </head>
 <body data-ffm-variant="v7" id="top">
 
@@ -26,7 +27,6 @@
   </nav>
   <div class="tools">
     <a class="tool" href="#catalog" data-focus-search aria-label="Поиск ткани"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
-    <a class="dealer" href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков." aria-label="Вход для дилеров"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Вход для дилеров</span></a>
     <a class="mine" href="#samples-board" data-samples>Мои образцы <span data-sample-count>0</span></a>
     <button class="tool menu-b" id="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
   </div>
@@ -55,7 +55,7 @@
 <section class="colour" id="colour">
   <div class="colour-tx">
     <p class="kick">Выбор по цвету</p>
-    <h2 class="h2" id="chair-h">Кресло из оттенков</h2>
+    <h2 class="h2" id="chair-h">Диван из оттенков</h2>
     <p class="lead" id="chair-lead"></p>
     <div class="cl-list" id="chair-colors" role="group" aria-label="Цвет ткани"></div>
     <p class="more"><a class="btn" href="#catalog" id="chair-all"></a></p>
@@ -63,8 +63,8 @@
   <div class="colour-fig">
     <div class="kind" id="chair-kind" role="group" aria-label="Вид блока">
       <span>Два вида на выбор:</span>
-      <button type="button" data-kind="a" aria-pressed="true">Кресло из квадратов</button>
-      <button type="button" data-kind="b" aria-pressed="false">Диван из полос</button>
+      <button type="button" data-kind="b" aria-pressed="true">Диван из полос</button>
+      <button type="button" data-kind="a" aria-pressed="false">Кресло из квадратов</button>
     </div>
     <div class="stage" id="chair-fig"></div>
     <p class="cl-name" id="chair-name" role="status"></p>
@@ -93,7 +93,7 @@
   <div class="show" id="show" role="group" aria-roledescription="слайд-шоу" aria-label="Ткани в мебели">
     <div class="show-tx">
       <p class="kick">Ткани в мебели</p>
-      <h2 class="h2">Как ткань выглядит в&nbsp;деле</h2>
+      <h2 class="h2">Наши ткани в&nbsp;интерьере</h2>
       <div class="show-cap" id="show-cap"><p class="show-name"><b>Brabus</b><span>диван, велюр</span></p><a class="btn" href="#collection" data-collection="Brabus">Открыть коллекцию</a></div>
     </div>
     <div class="show-v">
@@ -129,7 +129,7 @@
     <p class="kick">Подбор ткани</p>
     <h2 class="h2">Под вашу задачу</h2>
     <div class="task-l">
-      <a class="task" href="#catalog"><img class="ico" src="assets/icons/f26.svg" alt=""><span class="task-t"><b>Дом с кошкой или собакой</b><span>Ткани с антивандальным покрытием</span></span><em>12 коллекций</em></a>
+      <a class="task" href="#catalog"><img class="ico" src="assets/icons/f26.svg" alt=""><span class="task-t"><b>Дом с кошкой или собакой</b><span>Ткани, лояльные к&nbsp;животным</span></span><em>12 коллекций</em></a>
       <a class="task" href="#catalog"><img class="ico" src="assets/icons/f31.svg" alt=""><span class="task-t"><b>Кафе, ресторан, офис</b><span>Для коммерческого использования, от 100&nbsp;000 циклов</span></span><em>19 коллекций</em></a>
       <a class="task" href="#catalog"><img class="ico" src="assets/icons/f3.svg" alt=""><span class="task-t"><b>Детская и семья</b><span>Легко отмыть, не вызывает аллергии</span></span><em>27 коллекций</em></a>
       <a class="task" href="#catalog"><img class="ico" src="assets/icons/f35.svg" alt=""><span class="task-t"><b>Солнечная комната, веранда</b><span>Устойчивы к ультрафиолету — не выгорают</span></span><em>6 коллекций</em></a>
@@ -142,17 +142,49 @@
   <div class="deal-c">
     <p class="kick">Где купить</p>
     <h2 class="h2">Посмотреть образцы вживую</h2>
-    <p class="lead">Образцы всех коллекций — у 8 дилеров в разных областях Беларуси. Покажем ближайшего.</p>
-    <div class="acts"><a class="btn solid" href="#dealers" data-say="Карта дилеров с адресами появится на новом сайте."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Найти дилера</a></div>
+    <p class="lead">Образцы всех коллекций — у&nbsp;13&nbsp;дилеров в&nbsp;10&nbsp;городах Беларуси.</p>
+    <div class="acts"><a class="btn solid" href="#dealers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Найти дилера</a></div>
   </div>
   <div class="deal-c part" id="partners">
     <p class="kick">Партнёрство</p>
     <h3 class="h3">Мебельным фабрикам</h3>
-    <p class="lead">Поставки рулонами, образцы и презентации коллекций. Скоро — кабинет дилера: наличие на складе и заказ без звонков.</p>
-    <div class="acts">
-      <a class="btn" href="#partners" data-say="Форма для мебельных фабрик появится на новом сайте.">Стать партнёром</a>
-      <a class="lnk" href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Вход для дилеров</a>
-    </div>
+    <p class="lead">Поставки рулонами, образцы и презентации коллекций.</p>
+  </div>
+</section>
+
+<section class="dl" id="dealers" aria-labelledby="dl-h">
+  <h2 class="h2" id="dl-h">Региональные дилеры</h2>
+  <div class="dl-list">
+    <details class="dl-c"><summary><span>Барановичи</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>Магазин «Мебельные ткани», ООО Конвис</b><span>Барановичи, ул. Царюка 20</span><a href="tel:+375295390519">+375 29 539 05 19</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Брест</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Лазаревич Д.Г.</b><span>Брестский район, аг. Черни, ул. Васильковая 33</span><a href="tel:+375295295505">+375 29 529 55 05</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Бобруйск</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Сартаков А.С.</b><span>Бобруйск, ул. Орджоникидзе, 99 Б</span><a href="tel:+375296886056">+375 29 688 60 56</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Витебск</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Баранов А.А.</b><span>Витебск, ул. П.Бровки 34/26</span><a href="tel:+375296621125">+375 29 662 11 25</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Гродно</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Руда А.М.</b><span>Гродно, ул. Пушкина 41</span><a href="tel:+375295892189">+375 29 589 21 89</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Жодино</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Юшкевич В.Э.</b><span>Валерьяново, ул. Верхняя Луговая</span><a href="tel:+375296727234">+375 29 672 72 34</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Могилев</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Ильин А.П.</b><span>Могилев, ул. Быховская 6, п. 151</span><a href="tel:+375296455802">+375 29 645 58 02</a></p><p class="dl-e"><b>ИП Соболевский Ю.В.</b><span>Могилев, ул. Быховская 6, п. 43</span><a href="tel:+375291582272">+375 29 158 22 72</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Орша</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>Магазин «Все для мягкой мебели». ИП Зуева Е.Я.</b><span>Барань, ул. Сорокина 1</span><a href="tel:+375296222436">+375 29 622 24 36</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Пинск</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Левкович Д.Ф.</b><span>Пинск, ул. Солнечная 1, п. 116</span><a href="tel:+375291202020">+375 29 120 20 20</a></p><p class="dl-e"><b>ЧТП Валанд</b><a href="tel:+375447617461">+375 44 761 74 61</a></p></div>
+    </details>
+    <details class="dl-c"><summary><span>Слуцк</span><i aria-hidden="true"></i></summary>
+      <div class="dl-b"><p class="dl-e"><b>ИП Башура А.С.</b><span>Слуцк, ул. Хмельницкого 47г</span><a href="tel:+375291408666">+375 29 140 86 66</a></p><p class="dl-e"><b>Чеснут, ЧУП</b><span>Слуцк, ул. М. Богдановича 224, к.1</span><a href="tel:+375293757918">+375 29 375 79 18</a></p></div>
+    </details>
   </div>
 </section>
 
@@ -160,7 +192,7 @@
   <a class="logo" href="#top"><img src="assets/brand/logo_white.svg" alt="Fabric's"></a>
   <div class="fcols">
     <div><b>Каталог</b><a href="#rail-1">Велюр</a><a href="#rail-2">Шенилл</a><a href="#rail-3">Премиум</a><a href="#rail-4">Экокожа</a><a href="#rail-5">Рогожка</a><a href="#rail-6">Замша</a><a href="#rail-7">Искусственный мех</a></div>
-    <div><b>Покупателям</b><a href="#colour">Выбор по цвету</a><a href="#tasks">Подбор ткани</a><a href="#samples">Где купить</a><a href="#partners">Мебельщикам</a><a href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков.">Вход для дилеров</a></div>
+    <div><b>Покупателям</b><a href="#colour">Выбор по цвету</a><a href="#tasks">Подбор ткани</a><a href="#samples">Где купить</a><a href="#partners">Мебельщикам</a></div>
     <div><b>Контакты</b><a href="mailto:info@ffm.by">info@ffm.by</a><a href="tel:+375296259965">+375 29 625 99 65</a></div>
   </div>
   <p class="fine">Набросок интерфейса · данные открытого каталога ffm.by на&nbsp;26.10.2026 · фото тканей — Fabric's · в&nbsp;слайд-шоу мебель и&nbsp;ткань настоящие, комнаты вокруг нарисованы</p>
@@ -175,16 +207,16 @@
     <a href="#tasks">Подбор ткани</a>
     <a href="#samples">Где купить</a>
     <a href="#partners">Мебельщикам</a>
-    <a href="#dealer" data-say="Кабинет дилера — второй заказ: наличие на складе и заказ без звонков.">Вход для дилеров</a>
     <a href="#contacts">Контакты</a>
   </nav>
 </aside>
 
 <script src="../shared/collections.js"></script>
+<script src="../fabric/fabric-photos.js?v=1214"></script>
 <script src="../shared/photo-updates-data.js"></script>
 <script src="../shared/photo-updates.js"></script>
 <script src="../shared/selection.js"></script>
-<script src="chair-data.js"></script>
-<script src="v7.js?v=1211"></script>
+<script src="chair-data.js?v=1214"></script>
+<script src="v7.js?v=1215e"></script>
 </body>
 </html>

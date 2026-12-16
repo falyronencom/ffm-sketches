@@ -4,7 +4,7 @@
    кресло из квадратов и диван из широких полос. Первый экран, каталог и «ткани в мебели» — как в варианте 6.
    На каждый кадр прокрутки скрипт ничего не двигает; расширение полос при наведении — только там, где есть мышь. */
 :root{--bg:#131110;--s1:#1b1916;--s2:#26231f;--tx:#efe9df;--mute:#a39d93;--line:rgba(255,255,255,.13);
-  --serif:'Forum',Georgia,serif;--sans:'Jost','Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--pad:20px;--top:64px}
+  --serif:'Forum',Georgia,serif;--sans:'Jost','Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--inout:cubic-bezier(.65,0,.15,1);--pad:20px;--top:64px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--top);color-scheme:dark}
 body{background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -22,7 +22,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .btn:hover{background:rgba(239,233,223,.1);border-color:var(--tx)}
 .btn.solid{background:var(--tx);border-color:var(--tx);color:var(--bg)}
 .btn.solid:hover{background:#fff;border-color:#fff}
-.btn:active{transform:translateY(1px)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 
 /* шапка */
@@ -47,8 +46,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .sl-n{position:absolute;z-index:1;left:12px;bottom:14px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:baseline;gap:10px;white-space:nowrap;color:#fff}
 .sl-n b{font:400 22px/1 var(--serif)}
 .sl-n em{font:500 10px/1 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;opacity:.78}
-.motion .sl{opacity:0;transform:translate3d(0,40px,0)}
-.motion .curtain.in .sl{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--dl,0s),transform 1s var(--ease) var(--dl,0s)}
+/* открытие страницы (15.12.2026): ткань разворачивается сверху вниз, как с рулона; заголовок, текст и кнопки выходят по очереди.
+   Это единственное движение, которое страница начинает сама. Без скрипта и у тех, кто отключил анимацию, всё стоит сразу. */
+.motion .sl{clip-path:inset(0 0 100% 0)}
+.motion .sl img{transform:scale(1.16)}
+.motion .curtain.in .sl{clip-path:inset(0);transition:clip-path 1.3s var(--inout) var(--dl,0s)}
+.motion .curtain.in .sl img{transform:none;transition:transform 2.2s var(--ease) var(--dl,0s)}
+.motion .hero-tx>*{opacity:0;transform:translate3d(0,22px,0)}
+.motion .hero-tx>.h1{clip-path:inset(-8% -4% 100% -4%)}
+.motion .hero:has(.curtain.in) .hero-tx>*{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--hd,0s),transform 1s var(--ease) var(--hd,0s),clip-path 1.1s var(--inout) var(--hd,0s)}
+.motion .hero:has(.curtain.in) .hero-tx>.h1{clip-path:inset(-8% -4% -12% -4%)}
+.hero-tx>.kick{--hd:.05s}
+.hero-tx>.h1{--hd:.1s}
+.hero-tx>.lead{--hd:.32s}
+.hero-tx>.acts{--hd:.44s}
 
 /* каталог: поиск, цвет, ленты */
 .cat{padding:72px 0 24px}
@@ -62,7 +73,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .chip{position:relative;flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%}
 .chip::before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .3s var(--ease)}
 .chip:hover::before{transform:scale(1.12)}
-.chip[aria-pressed=true]::after{content:'';position:absolute;inset:2px;border-radius:50%;border:1.5px solid var(--tx)}
+.chip::after{content:'';position:absolute;inset:2px;border-radius:50%;border:1.5px solid var(--tx);opacity:0;transform:scale(.55)}
+.chip[aria-pressed=true]::after{opacity:1;transform:none}
 .find-state{min-height:24px;margin-top:10px;font-size:14px;color:var(--mute)}
 .find-state button{border:0;background:none;color:var(--tx);text-decoration:underline;text-underline-offset:4px;margin-left:10px;min-height:44px}
 .rail{margin-top:52px;scroll-margin-top:calc(var(--top) + 12px)}
@@ -164,6 +176,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .colour-fig{order:4;margin-top:26px}
   .cl-list{order:5;margin-top:18px}
   .colour .more{order:6}
+  /* длинная надпись («Все жёлтые и оранжевые: 46 оттенков») переносится, а не раздвигает страницу шире экрана */
+  .colour .more .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.5;padding-top:14px;padding-bottom:14px}
 }
 
 /* подбор под задачу — в форме варианта 1: фото и список задач */
@@ -201,8 +215,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .fine.plain{border:0;padding-top:10px}
 
 /* появление при прокрутке, меню, подсказка */
-.motion .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
-.motion .rv.in{opacity:1;transform:none}
+.motion .rv{opacity:0;transition:opacity .9s ease var(--d,0s)}
+.motion .rv.in{opacity:1}
 .mobile-menu{position:fixed;z-index:45;inset:0;background:var(--bg);padding:104px 26px 40px;overflow:auto}
 .mobile-menu nav{display:flex;flex-direction:column;gap:22px}
 .mobile-menu nav a{font:400 34px/1.2 var(--serif)}
@@ -270,7 +284,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .sl::after{background:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,0) 17%),linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 42%)}
   .sl-n{left:16px;bottom:22px}
   .sl-n b{font-size:26px}
-  .motion .curtain.in .sl{transition:flex-grow .8s var(--ease),opacity 1s var(--ease) var(--dl,0s),transform 1s var(--ease) var(--dl,0s)}
+  .motion .curtain.in .sl{transition:flex-grow .8s var(--ease),clip-path 1.3s var(--inout) var(--dl,0s)}
+  .motion .curtain.in .sl img{transition:opacity .6s var(--ease),transform 2.2s var(--ease) var(--dl,0s)}
   .cat{padding:130px 0 40px}
   .cat-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
   .find{height:64px}
@@ -362,6 +377,253 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .dealer span{display:inline}
 }
 @keyframes tick{from{transform:scaleX(0)}to{transform:none}}
+
+/* региональные дилеры (просьба офиса 14.12.2026, как на mebeltex.by): города в две колонки, нажали — раскрылись дилеры */
+.dl{padding:56px var(--pad) 72px;border-top:1px solid var(--line);scroll-margin-top:var(--top)}
+.dl-list{display:grid;gap:8px;margin-top:28px}
+.dl-c{background:var(--s1)}
+.dl-c summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 20px 0 24px;list-style:none;font:500 14px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .3s var(--ease)}
+.dl-c summary::-webkit-details-marker{display:none}
+.dl-c summary:hover{background:var(--s2)}
+.dl-c summary:focus-visible{outline:2px solid var(--tx);outline-offset:-2px}
+.dl-c summary i{position:relative;flex:none;width:24px;height:24px}
+.dl-c summary i::before,.dl-c summary i::after{content:'';position:absolute;left:1px;right:1px;top:11.3px;height:1.4px;background:var(--acc,#cfc8bc);transition:transform .35s var(--ease)}
+.dl-c summary i::after{transform:rotate(90deg)}
+.dl-c[open] summary i::after{transform:rotate(0)}
+.dl-b{padding:0 24px 18px}
+.dl-e{display:grid;gap:2px;padding:14px 0 6px;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.dl-e b{font-weight:500}
+.dl-e span{color:var(--mute)}
+.dl-e a{display:inline-flex;align-items:center;justify-self:start;min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;font-variant-numeric:tabular-nums}
+.dl-e a:hover{text-decoration-color:currentColor}
+
+/* фон сайта — три на выбор: чёрный (как был), белый и фирменный тёмно-зелёный (просьба офиса 14.12.2026; на настоящем сайте фон
+   меняют в личном кабинете, в демо — переключатель внизу справа). Тёмно-зелёный — Pantone 547 C из цветопробы Fabric's (#003140 —
+   так его показывает Chrome), второстепенный текст в зелёном — Pantone 558 C, в белом — 7475 C. Чёрный фон этими правилами не меняется. */
+.fon{position:fixed;z-index:35;right:12px;bottom:12px;display:flex;align-items:center;gap:0;padding:0 4px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 6px 28px rgba(0,0,0,.28);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.fon span{margin-right:4px;white-space:nowrap}
+.fon em{display:none;font-style:normal}
+.fon button{position:relative;width:44px;height:44px;border:0;background:none;border-radius:50%}
+.fon button::before{content:'';position:absolute;inset:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,128,128,.55)}
+.fon button[aria-pressed=true]::after{content:'';position:absolute;inset:7px;border-radius:50%;border:1.5px solid var(--tx)}
+@media(min-width:900px){.fon{right:20px;bottom:20px}.fon em{display:inline}}
+html[data-fon=green]{--bg:#003140;--s1:#05394a;--s2:#0b4456;--tx:#eef1ec;--mute:#9ac8bb;--line:rgba(255,255,255,.15);--acc:#9ac8bb}
+html[data-fon=green] .hd.scrolled{background:rgba(0,49,64,.92)}
+@supports (backdrop-filter:blur(8px)){html[data-fon=green] .hd.scrolled{background:rgba(0,49,64,.78)}}
+html[data-fon=green] :is(.lead,.cl-b,.kind button,.lnk){color:#c9dcd6}
+html[data-fon=green] :is(.cl-b:hover,.cl-b[aria-pressed=true],.kind button[aria-pressed=true]){color:var(--tx)}
+html[data-fon=green] .kind button[aria-pressed=true]{color:var(--bg)}
+html[data-fon=green] .stage{background:radial-gradient(ellipse 62% 58% at 50% 60%,#14596b 0,#0b4456 48%,rgba(0,49,64,0) 100%)}
+html[data-fon=green] .fine{color:#86a9ad}
+html[data-fon=green] [data-ffm-variant=v7] .ffm-dialog{--ffm-line:#1d4f5f;--ffm-mute:#9ac8bb;background:#042c39}
+html[data-fon=green] [data-ffm-variant=v7] .ffm-dialog::backdrop{background:rgba(0,20,27,.82)}
+html[data-fon=green] [data-ffm-variant=v7] .ffm-close{background:rgba(4,44,57,.94)}
+html[data-fon=green] [data-ffm-variant=v7] :is(.ffm-close:hover,.ffm-secondary:hover){background:#0b4456}
+html[data-fon=green] [data-ffm-variant=v7] .ffm-visual{background:#02232e}
+html[data-fon=green] [data-ffm-variant=v7] .ffm-visual figcaption,html[data-fon=green] [data-ffm-variant=v7] #ffm-copy-fallback{background:#003140}
+html[data-fon=green] [data-ffm-variant=v7] :is(.ffm-shade:hover,.ffm-secondary){border-color:#4f7f8c}
+html[data-fon=green] [data-ffm-variant=v7] .ffm-primary[aria-disabled=true]{background:#0b4456;color:#c9dcd6!important;border-color:#1d4f5f}
+html[data-fon=white]{color-scheme:light;--bg:#fff;--s1:#f2f4f3;--s2:#e4e9e7;--tx:#003140;--mute:#4a7a8f;--line:rgba(0,49,64,.14);--acc:#4a7a8f}
+html[data-fon=white] .hd,html[data-fon=white] .hd.scrolled{background:rgba(255,255,255,.94)}
+html[data-fon=white] :is(.lead,.cl-b,.kind button,.lnk){color:#2f5361}
+html[data-fon=white] :is(.cl-b:hover,.cl-b[aria-pressed=true]){color:var(--tx)}
+html[data-fon=white] .kind button[aria-pressed=true]{color:var(--bg)}
+html[data-fon=white] :is(.btn,.mine){border-color:rgba(0,49,64,.4)}
+html[data-fon=white] :is(.btn:hover,.mine:hover){background:rgba(0,49,64,.06);border-color:var(--tx)}
+html[data-fon=white] .btn.solid{border-color:var(--tx)}
+html[data-fon=white] .btn.solid:hover{background:#0a4a5e;border-color:#0a4a5e}
+html[data-fon=white] .find{border-bottom-color:rgba(0,49,64,.35)}
+html[data-fon=white] .chip::before,html[data-fon=white] .cl-b i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+html[data-fon=white] .cl-b[aria-pressed=true] i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 0 0 3px var(--bg),0 0 0 4.5px var(--tx)}
+html[data-fon=white] .tick::before{background:rgba(0,49,64,.16)}
+html[data-fon=white] :is(.kind button:hover,.rail-a button:hover,.show-a button:hover){border-color:rgba(0,49,64,.4)}
+html[data-fon=white] .stage{background:radial-gradient(ellipse 62% 58% at 50% 60%,#dbe2e0 0,#eaeeed 48%,rgba(255,255,255,0) 100%)}
+html[data-fon=white] .cq{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html[data-fon=white] .task:hover{background:rgba(0,49,64,.04)}
+html[data-fon=white] .ico{filter:none;opacity:.85}
+html[data-fon=white] .fine{color:#5f7f8a}
+html[data-fon=white] .fon{box-shadow:0 6px 28px rgba(0,49,64,.18)}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-dialog{--ffm-line:#dde3e1;--ffm-mute:#4a7a8f;background:#fff;color-scheme:light;box-shadow:0 24px 100px rgba(0,49,64,.25)}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-dialog::backdrop{background:rgba(0,49,64,.55)}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-close{background:rgba(255,255,255,.94)}
+html[data-fon=white] [data-ffm-variant=v7] :is(.ffm-close:hover,.ffm-secondary:hover){background:#eef1f0}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-visual{background:#eef1f0}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-visual figcaption{background:#fff}
+html[data-fon=white] [data-ffm-variant=v7] #ffm-copy-fallback{background:#f2f4f3}
+html[data-fon=white] [data-ffm-variant=v7] :is(.ffm-shade:hover,.ffm-secondary){border-color:#9fb4b9}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-primary:hover{background:#0a4a5e}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-primary[aria-disabled=true]{background:#eef1f0;color:#4a7a8f!important;border-color:#dde3e1}
+@media(max-width:800px){
+  html[data-fon=green] [data-ffm-variant=v7] .ffm-actions{background:#042c39}
+  html[data-fon=white] [data-ffm-variant=v7] .ffm-actions{background:#fff}
+}
+@media(min-width:900px){
+  .dl{padding:110px var(--pad) 120px}
+  .dl-list{grid-template-columns:1fr 1fr;gap:10px 48px;align-items:start;max-width:1400px;margin-top:44px}
+  .dl-c summary{min-height:76px;padding:0 30px 0 36px;font-size:15px}
+  .dl-b{padding:0 36px 22px}
+  html[data-fon=white] .sl::after{background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 42%)}
+}
+/* ОТКЛИК НА ДЕЙСТВИЕ (15.12.2026, слово Координатора «Как советуешь» на пункты пробы 1–6, 8–10; проба — ../live_v7_anim/).
+   Правило: движение отвечает на то, что сделал человек, — нажал, выбрал, раскрыл. Сама страница двигается один раз, при открытии.
+   Всё под .motion: у тех, кто отключил анимацию в системе, этого класса нет. На кадр прокрутки скрипт ничего не двигает. */
+
+/* кнопки: быстро уходят вглубь, под пальцем или курсором свет, возвращаются с лёгкой пружиной */
+:is(.btn,.mine,.rail-a button,.show-a button,.kind button){position:relative;overflow:hidden}
+.motion :is(.btn,.mine,.rail-a button,.show-a button,.kind button,.tool,.lnk){transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),opacity .3s var(--ease),transform .5s var(--spring)}
+:is(.btn,.mine,.kind button):active{transform:scale(.965)}
+:is(.rail-a button,.show-a button,.tool):active{transform:scale(.9)}
+.lnk:active{transform:scale(.97)}
+.motion :is(.btn,.mine,.rail-a button,.show-a button,.kind button,.tool,.lnk):active{transition-duration:.3s,.3s,.3s,.3s,.09s}
+:is(.btn,.mine,.rail-a button,.show-a button,.kind button)::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle 110px at var(--px,50%) var(--py,50%),var(--glow,rgba(255,255,255,.26)),transparent 70%);transition:opacity .7s var(--ease)}
+:is(.btn,.mine,.rail-a button,.show-a button,.kind button):active::after{opacity:1;transition-duration:.08s}
+:is(.btn.solid,.kind button[aria-pressed=true]){--glow:rgba(0,0,0,.16)}
+html[data-fon=white] :is(.btn,.mine,.rail-a button,.show-a button,.kind button){--glow:rgba(0,49,64,.14)}
+html[data-fon=white] :is(.btn.solid,.kind button[aria-pressed=true]){--glow:rgba(255,255,255,.28)}
+/* стрелка в кнопке подаётся туда, куда ведёт */
+.motion :is(.btn,.rail-a button,.show-a button) .i{transition:transform .45s var(--ease)}
+@media(hover:hover){
+  .more .btn:hover .i{transform:translateX(5px)}
+  #chair-all:hover .i{transform:translateY(4px)}
+  .rail-a button[data-dir="-1"]:hover .i,.show-a button[data-step="-1"]:hover .i{transform:translateX(-3px)}
+  .rail-a button[data-dir="1"]:hover .i,.show-a button[data-step="1"]:hover .i{transform:translateX(3px)}
+}
+
+/* ткань проминается под пальцем: карточки каталога, полосы первого экрана и дивана; строки «под задачу» и города светлеют */
+.motion .card{transition:transform .55s var(--spring)}
+.card:active{transform:scale(.972)}
+.motion .card:active{transition-duration:.1s}
+.motion :is(.card,.sl,.sf)::after{transition:box-shadow .6s var(--ease)}
+.card:active::after{box-shadow:inset 0 0 46px 6px rgba(0,0,0,.5)}
+.sl:active::after{box-shadow:inset 0 0 70px 10px rgba(0,0,0,.55)}
+.sf:active::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 40px 6px rgba(0,0,0,.55)}
+.motion :is(.card,.sl,.sf):active::after{transition-duration:.09s}
+.motion .card-t{transition:transform .6s var(--ease)}
+.motion .task em{transition:transform .45s var(--ease)}
+.task:active{background:rgba(255,255,255,.09)}
+html[data-fon=white] .task:active{background:rgba(0,49,64,.08)}
+.dl-c summary:active{background:var(--s2)}
+@media(hover:hover){
+  .card:hover .card-t{transform:translateY(-5px)}
+  .task:hover em{transform:translateX(5px)}
+}
+
+/* выбор «защёлкивается»: кольцо у цвета вырастает пружиной; заливка переезжает между «Диван | Кресло», кольцо — между фонами.
+   Бегунки .kind-ind и .fon-ind ставит скрипт; без него выбранная кнопка залита, как раньше (класса .ind нет). */
+.motion .chip::after{transition:transform .5s var(--spring),opacity .25s var(--ease)}
+.chip:active::before{transform:scale(.86)}
+.motion .cl-b i{transition:box-shadow .45s var(--spring),transform .45s var(--spring)}
+.cl-b:active i{transform:scale(.8)}
+.cl-b:not([aria-pressed=true]) i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 0 0 0 var(--bg),0 0 0 0 var(--tx)}
+html[data-fon=white] .cl-b:not([aria-pressed=true]) i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 0 0 0 var(--bg),0 0 0 0 var(--tx)}
+.kind{position:relative}
+.kind button{z-index:1}
+.kind.ind button[aria-pressed=true]{background:transparent;border-color:transparent}
+.kind-ind{position:absolute;left:0;top:0;background:var(--tx);pointer-events:none}
+.motion .kind-ind.go{transition:transform .55s var(--ease),width .55s var(--ease)}
+.fon.ind button[aria-pressed=true]::after{display:none}
+.fon-ind{position:absolute;left:0;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:1.5px solid var(--tx);pointer-events:none}
+.motion .fon-ind.go{transition:transform .5s var(--spring)}
+
+/* каталог отвечает на выбор цвета: карточки новой подборки выходят по очереди слева направо (при наборе в поиске — нет) */
+@keyframes card-in{from{opacity:0;transform:translate3d(22px,0,0)}}
+.motion #rails.fresh .card{animation:card-in .6s var(--ease) calc(var(--i,8)*45ms) backwards}
+.card:nth-child(1){--i:0}.card:nth-child(2){--i:1}.card:nth-child(3){--i:2}.card:nth-child(4){--i:3}
+.card:nth-child(5){--i:4}.card:nth-child(6){--i:5}.card:nth-child(7){--i:6}.card:nth-child(8){--i:7}
+@keyframes state-in{from{opacity:0;transform:translate3d(0,6px,0)}}
+.motion .find-state.fresh{animation:state-in .5s var(--ease) backwards}
+
+/* диван меняет обивку волной: новая ткань наплывает на каждую полосу сверху вниз, диван не исчезает */
+.sf img.nw{position:absolute;left:0;top:0}
+@keyframes sf-wave{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.motion .sf img.nw{animation:sf-wave .75s var(--inout) var(--dl,0s) backwards}
+
+/* раскрытия: город дилеров открывает скрипт (высота), меню на телефоне и подсказка выезжают */
+.dl-c.closing summary i::after{transform:rotate(90deg)}
+@keyframes menu-in{from{opacity:0}}
+@keyframes menu-a{from{opacity:0;transform:translate3d(0,18px,0)}}
+.motion .mobile-menu:not([hidden]){animation:menu-in .3s ease}
+.motion .mobile-menu:not([hidden]) nav a{animation:menu-a .6s var(--ease) calc(.05s + var(--k,0)*.05s) backwards}
+.mobile-menu nav a:nth-child(2){--k:1}.mobile-menu nav a:nth-child(3){--k:2}.mobile-menu nav a:nth-child(4){--k:3}
+.mobile-menu nav a:nth-child(5){--k:4}.mobile-menu nav a:nth-child(6){--k:5}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,28px)}}
+.motion .demo-toast:not([hidden]){animation:toast-in .55s var(--spring)}
+
+/* фон сайта: новый фон расходится кругом от нажатой кнопки (там, где браузер это умеет; иначе меняется сразу) */
+@keyframes fon-open{from{clip-path:circle(0 at var(--vx,100%) var(--vy,100%))}to{clip-path:circle(150vmax at var(--vx,100%) var(--vy,100%))}}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:fon-open .8s var(--inout) both;mix-blend-mode:normal}
+
+/* СВЕТ ОТ ТКАНЕЙ (15.12.2026, слово Координатора «Свет от полос красивый!»; мысль — светящиеся полосы sirha-lyon.com и «свет на
+   чёрном фоне» из ERP). Источник света — сами ткани: под «занавесом» первого экрана полосы отбрасывают свой цвет на пол
+   (размытые копии тех же фото, их ставит скрипт — сменят полосы, сменится и свет); сцена за диваном подсвечена выбранным
+   цветом. Работает на всех трёх фонах. Свет стоит на месте: движется только цвет сцены, когда человек выбирает другой. */
+@property --lamp{syntax:'<color>';inherits:true;initial-value:transparent}
+.hero{position:relative}
+.hero-glow{display:flex;position:absolute;z-index:-1;top:100%;right:0;width:100%;height:130px;pointer-events:none;
+  filter:blur(34px) saturate(1.6);opacity:.62;transform:translateY(-46px);mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(180deg,#000 22%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 22%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.hero-glow i{flex:1;background-size:cover;background-position:50% 100%}
+html[data-fon=white] .hero-glow{mix-blend-mode:multiply;opacity:.3}
+/* при открытии страницы свет проступает вслед за тканью, а не раньше неё */
+.motion .hero-glow{transition:opacity 1.6s ease 1.1s}
+.motion .hero:not(:has(.curtain.in)) .hero-glow{opacity:0}
+@media(min-width:900px){.hero-glow{width:calc(100% - max(440px,37%));height:200px;filter:blur(46px) saturate(1.6)}}
+.stage{position:relative;isolation:isolate}
+.motion .stage{transition:--lamp .9s var(--ease)}
+.stage::after{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 58% 52% at 50% 64%,color-mix(in srgb,var(--lamp) 30%,transparent),transparent 72%)}
+
+/* СВЕТ СВЕРХУ (15.12.2026; мысль Координатора: «как свечение ERP такой свет как у Aurus 11? То тусклее на 20%», взято его словом
+   «Согласен с твоими советами»). Только на чёрном фоне: белый и фирменный зелёный остаются ровными.
+   Строение — как у ночного фона ERP «Стекло»: свет сверху за шапкой и заголовком, два облака, слабая тёплая полоса горизонта,
+   к низу первого экрана чернота; прокручивается вместе со страницей и не движется.
+   Цвет — rgb(48,103,133): средний цвет фото Aurus 11 со складками при насыщенности ×1,6, им же светится карточка этой ткани.
+   Сила — 80 % от света в карточке (там .4, здесь .32 у главного пятна; остальные слои уменьшены так же).
+   Зерно assets/grain.png — чтобы плавный тёмный переход не шёл полосами. */
+html:not([data-fon]) .hero::before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:url(assets/grain.png),
+    radial-gradient(62% 44% at 30% 0%,rgba(48,103,133,.32) 0%,rgba(48,103,133,0) 100%),
+    radial-gradient(42% 26% at 80% 10%,rgba(40,84,110,.256) 0%,rgba(40,84,110,0) 100%),
+    radial-gradient(44% 24% at 6% 26%,rgba(34,72,96,.24) 0%,rgba(34,72,96,0) 100%),
+    linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(206,150,110,.072) 34%,rgba(0,0,0,0) 58%),
+    linear-gradient(180deg,#141b20 0%,#131514 44%,#131110 70%)}
+
+/* КАРТОЧКА ТКАНИ (15.12.2026, предложения сессии на вопрос Координатора «для этого экрана есть какие то предложения?»,
+   взяты его словом «Согласен с твоими советами»). Общие файлы карточки ../shared/selection.* не менялись: здесь стили поверх
+   них, а скрипт страницы следит за тем, что общий код меняет в разметке (фото #ffm-photo, кнопка #ffm-add). */
+/* ткань меняется волной: прежнее фото лежит поверх нового и уходит сверху вниз (его ставит и убирает скрипт) */
+.ffm-old{position:absolute;z-index:1;object-fit:cover;pointer-events:none}
+/* образцы и кнопки отвечают: образец под пальцем сжимается, под мышью приближается, выбранный «защёлкивается» */
+.motion [data-ffm-variant=v7] .ffm-shade{transition:border-color .2s,box-shadow .35s var(--spring),transform .45s var(--spring)}
+[data-ffm-variant=v7] .ffm-shade:active{transform:scale(.88)}
+.motion [data-ffm-variant=v7] .ffm-shade:active{transition-duration:.2s,.2s,.08s}
+.motion [data-ffm-variant=v7] .ffm-shade img{transition:transform .5s var(--ease)}
+@keyframes shade-pick{from{transform:scale(.8)}}
+.motion [data-ffm-variant=v7] .ffm-shade[aria-pressed=true] img{animation:shade-pick .5s var(--spring)}
+.motion [data-ffm-variant=v7] :is(.ffm-primary,.ffm-secondary,.ffm-close,.ffm-photo-modes button){transition:background .2s,border-color .3s,transform .5s var(--spring)}
+[data-ffm-variant=v7] :is(.ffm-primary,.ffm-secondary,.ffm-photo-modes button):active{transform:scale(.965)}
+[data-ffm-variant=v7] .ffm-close:active{transform:scale(.88)}
+.motion [data-ffm-variant=v7] :is(.ffm-primary,.ffm-secondary,.ffm-close,.ffm-photo-modes button):active{transition-duration:.2s,.3s,.09s}
+@media(hover:hover){[data-ffm-variant=v7] .ffm-shade:hover img{transform:scale(1.1)}}
+/* образец улетает в «Мои образцы»: кружок ткани летит от фото к кнопке (скрипт), счётчик подпрыгивает, кнопка отдаёт кольцо */
+.ffm-fly{position:fixed;z-index:5;left:0;top:0;width:120px;height:120px;border-radius:50%;background-size:cover;background-position:50% 50%;
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.25);pointer-events:none}
+@keyframes count-bump{40%{transform:scale(1.7)}}
+.motion [data-sample-count].bump{display:inline-block;animation:count-bump .6s var(--spring)}
+.mine [data-sample-count].bump{display:grid}
+@keyframes add-done{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--tx) 55%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+.motion [data-ffm-variant=v7] .ffm-primary.done{animation:add-done .7s ease-out}
+/* свет от ткани: правая часть карточки слегка подсвечена цветом выбранной ткани (размытая копия её фото, --photo ставит скрипт) */
+[data-ffm-variant=v7] .ffm-info{position:relative;isolation:isolate}
+[data-ffm-variant=v7] .ffm-info::before{content:'';position:absolute;z-index:-1;left:0;top:0;bottom:0;width:80%;pointer-events:none;clip-path:inset(0);
+  background:var(--photo,none) 0 50%/cover;filter:blur(64px) saturate(1.6);opacity:.4;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,transparent 100%);mask-image:linear-gradient(90deg,#000 0,transparent 100%)}
+html[data-fon=white] [data-ffm-variant=v7] .ffm-info::before{mix-blend-mode:multiply;opacity:.24}
+@media(max-width:800px){[data-ffm-variant=v7] .ffm-info::before{width:100%;bottom:auto;height:260px;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 100%);mask-image:linear-gradient(180deg,#000 0,transparent 100%)}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
