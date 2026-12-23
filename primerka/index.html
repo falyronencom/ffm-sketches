@@ -46,12 +46,19 @@ h1{grid-area:h;font:400 clamp(22px,6.6vw,30px)/1.05 var(--serif)}
 html[data-mood=eve] .stage::before{opacity:0}html[data-mood=eve] .stage::after{opacity:1}
 .mood,.stage>.kinds{position:absolute;z-index:2;right:var(--pad);bottom:6px}
 .stage>.kinds{right:auto;left:var(--pad)}
-canvas{position:absolute;z-index:1;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab;outline:none;-webkit-mask-image:linear-gradient(transparent,#000 26px calc(100% - 46px),transparent);mask-image:linear-gradient(transparent,#000 26px calc(100% - 46px),transparent)}
-canvas:active{cursor:grabbing}
+.stage canvas{position:absolute;z-index:1;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab;outline:none;-webkit-mask-image:linear-gradient(transparent,#000 26px calc(100% - 46px),transparent);mask-image:linear-gradient(transparent,#000 26px calc(100% - 46px),transparent)}
+.stage canvas:active{cursor:grabbing}
 .msg[hidden]{display:none!important}
 .msg{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);pointer-events:none}
 .low{padding:0 var(--pad) max(16px,env(safe-area-inset-bottom))}
 .now{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 28px;margin-bottom:14px}
+/* how the cloth is divided: three small sofas in the chosen fabrics, a picture of the result */
+.modes{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 10px;white-space:nowrap}
+.modes[hidden]{display:none}
+.modes button{text-align:left;color:var(--mute);font-size:13px;line-height:1.3;transition:color .3s var(--ease)}
+.modes canvas{display:block;width:92px;height:56px;margin:0 0 5px -5px;opacity:.62;transition:opacity .3s var(--ease)}
+.modes button:hover canvas{opacity:.85}.modes span{display:inline-block;padding-bottom:4px;border-bottom:1px solid transparent}
+.modes [aria-pressed=true]{color:var(--tx)}.modes [aria-pressed=true] canvas{opacity:1}.modes [aria-pressed=true] span{border-color:var(--tx)}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;flex:1 1 320px;align-items:end}
 .slots.one{grid-template-columns:minmax(0,1fr)}
 .slots button{text-align:left;min-height:44px;padding:0 0 9px;border-bottom:1px solid var(--line);color:var(--mute);transition:color .3s var(--ease),border-color .3s var(--ease)}
@@ -59,16 +66,26 @@ canvas:active{cursor:grabbing}
 .slots b{display:block;font:400 22px/1.12 var(--serif);text-wrap:balance}
 .slots [aria-pressed=true]{color:var(--tx);border-color:var(--tx)}
 .slots.one button{border-color:transparent}
-.side{flex:1 1 260px;min-width:0;min-height:64px;display:flex;flex-direction:column;justify-content:flex-end}   /* the same height on both tabs: the sofa must not jump */
+.side{flex:1 1 200px;min-width:0;min-height:20px;display:flex;flex-direction:column;justify-content:flex-end}   /* the same height on both tabs: the sofa must not jump */
 .kind{font-size:14px;line-height:1.4;color:var(--mute)}
 .kind.warn{display:block!important;color:var(--tx)}
-.sw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:4px var(--pad) 8px}
+/* fabrics stand on a shelf by kind: a word above its samples; the word stays in sight while its samples are being looked through */
+.shelf{position:relative;margin:0 calc(var(--pad)*-1)}
+.sw{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:0 var(--pad) 8px}
+.sw.pulled{cursor:grabbing}.sw.pulled *{pointer-events:none}
+/* arrows stand on the margins of the page, over the samples that go on beyond the edge */
+.go{position:absolute;z-index:2;top:24px;bottom:8px;width:calc(var(--pad) + 30px);display:none;align-items:center;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.go svg{width:15px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.go[data-go="-1"]{left:0;padding-left:14px;background:linear-gradient(90deg,var(--bg) 44%,transparent)}.go[data-go="1"]{right:0;padding-right:14px;justify-content:flex-end;background:linear-gradient(-90deg,var(--bg) 44%,transparent)}
+.less .go[data-go="-1"],.more .go[data-go="1"]{opacity:1;pointer-events:auto}.go[data-go="-1"]:hover svg{transform:translateX(-3px)}.go[data-go="1"]:hover svg{transform:translateX(3px)}
 .sw::-webkit-scrollbar{display:none}
+.grp{flex:none}
+.grp h2{position:sticky;left:0;width:max-content;font:400 14px/1 var(--sans);color:var(--mute);padding:2px 0 8px;transition:color .3s var(--ease)}
+.grp.on h2{color:var(--tx)}
+.grp div{display:flex;gap:6px}
 .sw button{flex:0 0 84px;height:104px;position:relative;overflow:hidden;background-size:260px;background-position:center;transition:flex-basis .45s var(--ease)}
 .sw button::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .sw [aria-pressed=true]{flex-basis:124px}
-.sw .same{padding:0 10px;font-size:15px;line-height:1.2;color:var(--tx)}
-.sw .same::after{box-shadow:inset 0 0 0 1px var(--mute)}
 .sw [aria-pressed=true]::after{box-shadow:inset 0 0 0 2px var(--tx),inset 0 0 0 4px var(--bg)}
 .fine{margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--mute)}
 .fine a{color:inherit}
@@ -76,19 +93,21 @@ canvas:active{cursor:grabbing}
 @media(min-width:900px){:root{--pad:40px}
   .top{grid-template:"h f" auto "s f" auto/minmax(0,1fr) auto;padding-top:26px}h1{font-size:44px}
   .slots{flex:0 1 auto;grid-template-columns:repeat(2,auto);gap:0 48px}.slots b{font-size:34px;white-space:nowrap}
-  .side{text-align:right}.which{justify-content:flex-end}
-  .sw button{flex:1 1 0;height:112px;transition:flex-grow .45s var(--ease)}.sw [aria-pressed=true]{flex:1.6 1 0}.sw .same{flex:0 0 118px!important}}
+  .side{text-align:right}.now{gap:8px 56px}.modes{flex:0 0 auto;grid-template-columns:repeat(3,auto);gap:0 26px}.modes button{font-size:15px;padding-bottom:4px}.modes canvas{width:124px;height:76px;margin:0 0 4px -7px}
+  .grp{flex:var(--n) 1 0}.grp div{min-width:calc(var(--n)*70px - 6px);transition:min-width .45s var(--ease)}.grp.on{flex-grow:calc(var(--n) + .6)}.grp.on div{min-width:calc(var(--n)*70px + 32px)}.sw button{flex:1 1 0;height:104px;transition:flex-grow .45s var(--ease)}.sw [aria-pressed=true]{flex:1.6 1 0}}
+@media(min-width:900px) and (max-width:1380px){.sw{gap:14px}.now{gap:8px 40px}.modes{gap:0 18px}}
+@media(min-width:900px) and (hover:hover){.go{display:flex}}
 /* low laptop */
-@media(min-width:900px) and (max-height:760px){.top{padding-top:16px}h1{font-size:34px}.sw button{height:78px}.slots b{font-size:28px}.now{margin-bottom:8px}}
+@media(min-width:900px) and (max-height:760px){.top{padding-top:16px}h1{font-size:34px}.sw button{height:74px}.slots b{font-size:28px}.now{margin-bottom:8px}.modes canvas{width:92px;height:56px}}
 /* small phone */
-@media(max-width:899px) and (max-height:740px){h1{font-size:24px}.sub,.long{display:none}.slots b{font-size:19px}.side{min-height:44px}.which:not([hidden])+.kind{display:none}.now{gap:4px 28px;margin-bottom:8px}.sw button{height:78px}.fine{margin-top:4px;font-size:12px}}
+@media(max-width:899px) and (max-height:740px){h1{font-size:24px}.sub,.long{display:none}.slots b{font-size:19px}.side{display:none}.now{gap:4px 28px;margin-bottom:8px}.modes canvas{width:74px;height:45px;margin-bottom:2px}.modes button{font-size:12.5px}.sw button{height:66px}.fine{margin-top:4px;font-size:12px}}
 /* phone on its side: the sofa on the left, the choice on the right */
 @media(max-height:560px) and (min-aspect-ratio:1/1){:root{--pad:20px}
   body{grid-template:"t t" auto "g l" minmax(0,1fr)/minmax(0,1.3fr) minmax(290px,1fr)}.top{grid-area:t;padding-top:8px}.stage{grid-area:g}
   .low{grid-area:l;overflow-y:auto;padding-left:4px;padding-top:4px}h1{font-size:22px}.sub,.long{display:none}
   .slots{flex:1 1 100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.slots.one{grid-template-columns:minmax(0,1fr)}.slots b{font-size:19px;white-space:normal}
-  .side{min-height:44px;text-align:left}.which{justify-content:flex-start}.which:not([hidden])+.kind{display:none}.now{gap:4px;margin-bottom:6px}
-  .sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:4px 0}.sw button{height:64px}.sw .same{padding:0 4px;font-size:13px}.fine{font-size:12px;margin-top:4px}}
+  .side{display:none}.now{gap:4px;margin-bottom:6px}.modes{flex:1 1 100%;justify-content:space-between;gap:0 8px}.modes canvas{width:74px;height:45px;margin-bottom:2px}.modes button{font-size:12.5px;padding:0}
+  .shelf{margin:0}.go{display:none!important}.sw{display:block;padding:4px 0}.grp{margin-bottom:8px}.grp h2{position:static;padding:0 0 6px}.grp div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.sw button{height:60px}.fine{font-size:12px;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="importmap">{"imports": {"three-core": "./js/three.core.min.4c673279.js", "three": "./js/three.module.min.1dfa71bb.js", "buffer-utils": "./js/BufferGeometryUtils.fd5a27dc.js", "skeleton-utils": "./js/SkeletonUtils.b1632a70.js", "gltf-loader": "./js/GLTFLoader.e09a2c11.js", "orbit-controls": "./js/OrbitControls.8801a6fb.js", "room-environment": "./js/RoomEnvironment.e44bf6e0.js"}}</script>
@@ -100,8 +119,8 @@ canvas:active{cursor:grabbing}
 <link rel="modulepreload" href="./js/OrbitControls.8801a6fb.js">
 <link rel="modulepreload" href="./js/RoomEnvironment.e44bf6e0.js">
 <link rel="preload" as="fetch" crossorigin href="./models/corner.a05ed5e7.glb">
-<link rel="preload" as="image" crossorigin href="./tex/loner-15.c29f66fb.webp">
 <link rel="preload" as="image" crossorigin href="./tex/palma-6.267f9231.webp">
+<link rel="preload" as="image" crossorigin href="./tex/loner-15.c29f66fb.webp">
 </head>
 <body>
 <header class="top">
@@ -120,14 +139,14 @@ canvas:active{cursor:grabbing}
   <div class="mood tg" id="mood" role="group" aria-label="Свет"><button type="button" data-mood="day" aria-pressed="true"><span>День</span></button><button type="button" data-mood="eve" aria-pressed="false"><span>Вечер</span></button></div></main>
 <section class="low">
   <div class="now">
+    <div class="modes" id="modes" role="group" aria-label="Как обить диван"><button type="button" data-mode="one" aria-pressed="false"><canvas width="248" height="152" aria-hidden="true"></canvas><span>Одна ткань</span></button><button type="button" data-mode="back" aria-pressed="true"><canvas width="248" height="152" aria-hidden="true"></canvas><span>Только спинка</span></button><button type="button" data-mode="both" aria-pressed="false"><canvas width="248" height="152" aria-hidden="true"></canvas><span>Спинка и сиденье</span></button></div>
     <div class="slots" id="slots" role="group" aria-label="Что обиваем"><button type="button" data-slot="body" aria-pressed="true"><small>Диван</small><b></b></button><button type="button" data-slot="pads" aria-pressed="false"><small>Подушки</small><b></b></button></div>
-    <div class="side"><div class="which tg" id="which" role="group" aria-label="Какие подушки" hidden><button type="button" data-seat="0" aria-pressed="true"><span>Только спинка</span></button><button type="button" data-seat="1" aria-pressed="false"><span>Спинка и сиденье</span></button></div>
-    <p class="kind" id="kind" role="status"></p></div>
+    <div class="side"><p class="kind" id="kind" role="status"></p></div>
   </div>
-  <div class="sw" id="sw" role="group" aria-label="Ткань"></div>
+  <div class="shelf" id="shelf"><button type="button" class="go" data-go="-1" tabindex="-1" aria-label="Предыдущие ткани"><svg viewBox="0 0 15 28" aria-hidden="true"><path d="M13 2 2 14l11 12"/></svg></button><div class="sw" id="sw" role="group" aria-label="Ткань"></div><button type="button" class="go" data-go="1" tabindex="-1" aria-label="Следующие ткани"><svg viewBox="0 0 15 28" aria-hidden="true"><path d="m2 2 11 12L2 26"/></svg></button></div>
   <p class="fine"><span class="long">Предварительный показ. Цвет на экране может отличаться от ткани. </span>3D-модель дивана: <span id="credit"></span>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, обивка заменена.</p>
 </section>
-<script>window.TRIAL={"start": {"body": "palma-6", "pads": "loner-15", "seat": false}, "fabrics": [{"id": "aurus-blue", "name": "Aurus, голубой", "kind": "велюр с крупным рисунком", "rough": 0.95, "sheen": 0.55, "sheenRough": 0.45, "bump": 2.2, "mix": false, "real": true, "w": 1805, "h": 1997, "m": 0.376, "mean": [83, 123, 144], "src": "./tex/aurus-blue.baa37104.webp", "thumb": "./tex/aurus-blue-s.a2e0af1d.webp"}, {"id": "ember-green", "name": "Ember, зелёный", "kind": "гладкий велюр", "rough": 0.95, "sheen": 0.5, "sheenRough": 0.45, "bump": 0.6, "mix": false, "real": false, "w": 1024, "h": 631, "m": 0.1736, "mean": [53, 69, 53], "src": "./tex/ember-green.5699e955.webp", "thumb": "./tex/ember-green-s.7e459c22.webp"}, {"id": "palma-3", "name": "Palma 3", "kind": "фактурная ткань", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 3.5, "mix": true, "real": true, "w": 1024, "h": 631, "m": 0.197, "mean": [150, 135, 129], "src": "./tex/palma-3.5fb8c17b.webp", "thumb": "./tex/palma-3-s.9e540e0e.webp"}, {"id": "loner-15", "name": "Loner 15", "kind": "рогожка", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 3.5, "mix": true, "real": true, "w": 1024, "h": 631, "m": 0.1562, "mean": [116, 81, 42], "src": "./tex/loner-15.c29f66fb.webp", "thumb": "./tex/loner-15-s.8d6dbdaa.webp"}, {"id": "brabus-lilac", "name": "Brabus, сиреневый", "kind": "велюр, новый цвет", "rough": 0.95, "sheen": 0.55, "sheenRough": 0.45, "bump": 1.2, "mix": true, "real": true, "w": 1024, "h": 632, "m": 0.1909, "mean": [166, 155, 167], "src": "./tex/brabus-lilac.7ffc0aab.webp", "thumb": "./tex/brabus-lilac-s.9d400959.webp"}, {"id": "ember-terra", "name": "Ember, терракотовый", "kind": "гладкий велюр", "rough": 0.95, "sheen": 0.5, "sheenRough": 0.45, "bump": 0.6, "mix": false, "real": false, "w": 1024, "h": 631, "m": 0.1736, "mean": [137, 56, 29], "src": "./tex/ember-terra.ce1337f1.webp", "thumb": "./tex/ember-terra-s.f2239c52.webp"}, {"id": "palma-6", "name": "Palma 6", "kind": "фактурная ткань", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 3.5, "mix": true, "real": true, "w": 1024, "h": 631, "m": 0.2664, "mean": [71, 87, 88], "src": "./tex/palma-6.267f9231.webp", "thumb": "./tex/palma-6-s.e8f24ebd.webp"}, {"id": "aurus-brown", "name": "Aurus, бежево-коричневый", "kind": "велюр с крупным рисунком", "rough": 0.95, "sheen": 0.55, "sheenRough": 0.45, "bump": 2.2, "mix": false, "real": true, "w": 1805, "h": 1997, "m": 0.376, "mean": [137, 127, 117], "src": "./tex/aurus-brown.b562e999.webp", "thumb": "./tex/aurus-brown-s.bd32ff04.webp"}], "light": {"env": 0.5, "sun": 1.5, "eve": {"env": 0.7, "sun": 0, "lamp": 21}}, "models": [{"id": "corner", "name": "Угловой", "pads": true, "url": "./models/corner.a05ed5e7.glb", "size": 1846884, "metres": 1, "half": 1.26, "tall": 0.74, "look": 0.3, "turn": -0.5, "credit": "© Amazon.com", "floor": {"src": "./models/floor.e1e0fd59.png", "size": [3.6, 2.88]}}, {"id": "curved", "name": "Изогнутый", "url": "./models/curved.3cd9eb39.glb", "size": 237516, "metres": 3.28, "half": 1.2, "tall": 0.6, "look": 0.29, "turn": -0.5, "credit": "© 2021 Wayfair"}]};</script>
+<script>window.TRIAL={"start": {"body": "palma-6", "pads": "loner-15", "seat": false}, "fabrics": [{"id": "ember-green", "type": "Велюр", "name": "Ember, зелёный", "kind": "гладкий велюр", "rough": 0.95, "sheen": 0.5, "sheenRough": 0.45, "bump": 0.6, "mix": false, "real": false, "w": 1024, "h": 631, "m": 0.1736, "mean": [53, 69, 53], "src": "./tex/ember-green.5699e955.webp", "thumb": "./tex/ember-green-s.7e459c22.webp"}, {"id": "ember-terra", "type": "Велюр", "name": "Ember, терракотовый", "kind": "гладкий велюр", "rough": 0.95, "sheen": 0.5, "sheenRough": 0.45, "bump": 0.6, "mix": false, "real": false, "w": 1024, "h": 631, "m": 0.1736, "mean": [137, 56, 29], "src": "./tex/ember-terra.ce1337f1.webp", "thumb": "./tex/ember-terra-s.f2239c52.webp"}, {"id": "beauty-9", "type": "Велюр", "name": "Beauty 9", "kind": "велюр с мягким матовым ворсом", "rough": 0.95, "sheen": 0.5, "sheenRough": 0.45, "bump": 1, "mix": false, "real": false, "w": 1120, "h": 1120, "m": 0.189, "mean": [148, 117, 107], "src": "./tex/beauty-9.2508219b.webp", "thumb": "./tex/beauty-9-s.d4082a1d.webp", "relief": "./tex/beauty-9-r.3a21375f.webp"}, {"id": "brabus-lilac", "type": "Велюр", "name": "Brabus, сиреневый", "kind": "велюр, новый цвет", "rough": 0.95, "sheen": 0.55, "sheenRough": 0.45, "bump": 1.2, "mix": true, "real": true, "w": 1024, "h": 632, "m": 0.1909, "mean": [166, 155, 167], "src": "./tex/brabus-lilac.7ffc0aab.webp", "thumb": "./tex/brabus-lilac-s.9d400959.webp"}, {"id": "aurus-blue", "type": "Велюр", "name": "Aurus, голубой", "kind": "велюр с крупным рисунком", "rough": 0.95, "sheen": 0.55, "sheenRough": 0.45, "bump": 2.2, "mix": false, "real": true, "w": 1805, "h": 1997, "m": 0.376, "mean": [83, 123, 144], "src": "./tex/aurus-blue.baa37104.webp", "thumb": "./tex/aurus-blue-s.a2e0af1d.webp"}, {"id": "aurus-brown", "type": "Велюр", "name": "Aurus, бежево-коричневый", "kind": "велюр с крупным рисунком", "rough": 0.95, "sheen": 0.55, "sheenRough": 0.45, "bump": 2.2, "mix": false, "real": true, "w": 1805, "h": 1997, "m": 0.376, "mean": [137, 127, 117], "src": "./tex/aurus-brown.b562e999.webp", "thumb": "./tex/aurus-brown-s.bd32ff04.webp"}, {"id": "nera-3", "type": "Велюр", "name": "Nera 3", "kind": "велюр с рельефом под крокодила", "rough": 0.95, "sheen": 0.45, "sheenRough": 0.5, "bump": 5, "mix": false, "real": "about", "w": 1024, "h": 1024, "m": 0.28, "mean": [173, 113, 27], "src": "./tex/nera-3.4a5339d2.webp", "thumb": "./tex/nera-3-s.050a6f96.webp", "relief": "./tex/nera-3-r.5dc1a9a0.webp"}, {"id": "eleganza-6", "type": "Велюр", "name": "Eleganza 6", "kind": "рельефный велюр", "rough": 0.95, "sheen": 0.35, "sheenRough": 0.5, "bump": 3, "mix": false, "real": "about", "w": 1400, "h": 1400, "m": 0.25, "mean": [169, 125, 105], "src": "./tex/eleganza-6.e9684393.webp", "thumb": "./tex/eleganza-6-s.ad17597f.webp", "relief": "./tex/eleganza-6-r.05a6691b.webp"}, {"id": "grizzly-7", "type": "Велюр", "name": "Grizzly 7", "kind": "велюр с длинным ворсом", "rough": 1, "sheen": 0.3, "sheenRough": 0.55, "bump": 1, "mix": false, "real": "about", "pile": {"long": 0.0048, "lean": 0.0016, "root": 0.58, "gain": 1.14}, "w": 896, "h": 896, "m": 0.126, "mean": [165, 158, 141], "src": "./tex/grizzly-7.109f08fa.webp", "thumb": "./tex/grizzly-7-s.846d9fbf.webp", "relief": "./tex/grizzly-7-r.df1e0d88.webp"}, {"id": "palma-6", "type": "Шенилл", "name": "Palma 6", "kind": "фактурный шенилл", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 3.5, "mix": true, "real": true, "w": 1024, "h": 631, "m": 0.2664, "mean": [71, 87, 88], "src": "./tex/palma-6.267f9231.webp", "thumb": "./tex/palma-6-s.e8f24ebd.webp"}, {"id": "palma-3", "type": "Шенилл", "name": "Palma 3", "kind": "фактурный шенилл", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 3.5, "mix": true, "real": true, "w": 1024, "h": 631, "m": 0.197, "mean": [150, 135, 129], "src": "./tex/palma-3.5fb8c17b.webp", "thumb": "./tex/palma-3-s.9e540e0e.webp"}, {"id": "trasy-003", "type": "Шенилл", "name": "Trasy 003", "kind": "шенилл с крупным рисунком", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 2, "mix": false, "real": "about", "w": 1762, "h": 1576, "m": 0.3671, "mean": [74, 81, 87], "src": "./tex/trasy-003.083cd0c1.webp", "thumb": "./tex/trasy-003-s.529d4bc0.webp", "relief": "./tex/trasy-003-r.a55ef4ee.webp"}, {"id": "picasso-12", "type": "Шенилл", "name": "Picasso 12", "kind": "шенилл с петлёй", "rough": 1, "sheen": 0.2, "sheenRough": 0.8, "bump": 2.6, "mix": false, "real": "about", "w": 1024, "h": 1024, "m": 0.28, "mean": [130, 133, 118], "src": "./tex/picasso-12.acb856e2.webp", "thumb": "./tex/picasso-12-s.d14392cb.webp", "relief": "./tex/picasso-12-r.b620f235.webp"}, {"id": "loner-15", "type": "Рогожка", "name": "Loner 15", "kind": "рогожка", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 3.5, "mix": true, "real": true, "w": 1024, "h": 631, "m": 0.1562, "mean": [116, 81, 42], "src": "./tex/loner-15.c29f66fb.webp", "thumb": "./tex/loner-15-s.8d6dbdaa.webp"}, {"id": "space-6", "type": "Рогожка", "name": "Space 6", "kind": "рогожка крупного плетения", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 2, "mix": false, "real": "about", "w": 980, "h": 980, "m": 0.1764, "mean": [121, 138, 154], "src": "./tex/space-6.5f4f9d0c.webp", "thumb": "./tex/space-6-s.21d4c9a5.webp", "relief": "./tex/space-6-r.2028007d.webp"}, {"id": "poly-form-14", "type": "Букле", "name": "Poly-Form 14", "kind": "букле", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 2.6, "mix": false, "real": "about", "w": 1120, "h": 1120, "m": 0.1941, "mean": [157, 119, 47], "src": "./tex/poly-form-14.e7fef0f8.webp", "thumb": "./tex/poly-form-14-s.18709e07.webp", "relief": "./tex/poly-form-14-r.419c333f.webp"}, {"id": "enzo-12", "type": "Микрозамша", "name": "Enzo 12", "kind": "микрозамша под кожу", "rough": 0.8, "sheen": 0.2, "sheenRough": 0.8, "bump": 1, "mix": false, "real": "about", "w": 1162, "h": 1162, "m": 0.1961, "mean": [148, 103, 60], "src": "./tex/enzo-12.82752dd1.webp", "thumb": "./tex/enzo-12-s.580c2c5f.webp", "relief": "./tex/enzo-12-r.63ae4325.webp"}, {"id": "bugatti-2", "type": "Замша", "name": "Bugatti 2", "kind": "замша под старину", "rough": 1, "sheen": 0.25, "sheenRough": 0.6, "bump": 1, "mix": false, "real": "about", "w": 1400, "h": 1400, "m": 0.6, "mean": [121, 116, 88], "src": "./tex/bugatti-2.72686eb6.webp", "thumb": "./tex/bugatti-2-s.7b820df2.webp", "relief": "./tex/bugatti-2-r.fe3154a3.webp"}, {"id": "romeo-1", "type": "Иск. мех", "name": "Romeo 1", "kind": "искусственный мех с мелким завитком", "rough": 1, "sheen": 0.25, "sheenRough": 0.6, "bump": 1, "mix": false, "real": "about", "pile": {"long": 0.0032, "lean": 0, "root": 0.7, "gain": 1.08}, "w": 896, "h": 896, "m": 0.126, "mean": [206, 199, 176], "src": "./tex/romeo-1.10d7f575.webp", "thumb": "./tex/romeo-1-s.bc7017d6.webp", "relief": "./tex/romeo-1-r.4569e508.webp"}, {"id": "victoria-cream", "type": "Экокожа", "name": "Victoria PU Cream", "kind": "гладкая экокожа", "rough": 0.5, "sheen": 0, "sheenRough": 1, "bump": 0.8, "mix": false, "real": false, "w": 1260, "h": 1260, "m": 0.189, "mean": [203, 179, 138], "src": "./tex/victoria-cream.d76c6c80.webp", "thumb": "./tex/victoria-cream-s.61237213.webp", "relief": "./tex/victoria-cream-r.5c40d778.webp"}, {"id": "bellagio-9", "type": "Экокожа", "name": "Bellagio 9", "kind": "экокожа с мелким зерном", "rough": 0.5, "sheen": 0, "sheenRough": 1, "bump": 0.8, "mix": false, "real": false, "w": 1260, "h": 1260, "m": 0.189, "mean": [106, 67, 39], "src": "./tex/bellagio-9.55bb0233.webp", "thumb": "./tex/bellagio-9-s.a972d3ad.webp", "relief": "./tex/bellagio-9-r.6b9526bd.webp"}, {"id": "rest-5", "type": "Уличная", "name": "Rest 5", "kind": "ткань для улицы и веранды", "rough": 1, "sheen": 0.12, "sheenRough": 0.8, "bump": 2, "mix": false, "real": "about", "w": 1120, "h": 1120, "m": 0.1779, "mean": [146, 156, 164], "src": "./tex/rest-5.53316648.webp", "thumb": "./tex/rest-5-s.6f408c20.webp", "relief": "./tex/rest-5-r.053cfaa5.webp"}], "light": {"env": 0.5, "sun": 1.5, "eve": {"env": 0.7, "sun": 0, "lamp": 21}}, "models": [{"id": "corner", "name": "Угловой", "pads": true, "url": "./models/corner.a05ed5e7.glb", "size": 1846884, "metres": 1, "half": 1.26, "tall": 0.74, "look": 0.3, "turn": -0.5, "credit": "© Amazon.com", "floor": {"src": "./models/floor.e1e0fd59.png", "size": [3.6, 2.88]}}, {"id": "curved", "name": "Изогнутый", "url": "./models/curved.3cd9eb39.glb", "size": 237516, "metres": 3.28, "half": 1.2, "tall": 0.6, "look": 0.29, "turn": -0.5, "credit": "© 2021 Wayfair"}]};</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'gltf-loader';
@@ -263,11 +282,14 @@ const loader = new THREE.TextureLoader(), cache = new Map(), maxA = renderer.cap
 let sofa = null; const sofas = new Map();
 const byId = id => D.fabrics.find(f => f.id === id) || null, dress = { body: byId(D.start.body), pads: byId(D.start.pads) };          // pads: null - the same cloth as the sofa
 let slot = 'body', padsWithSeat = D.start.seat;       // which cushions the second cloth covers
+let spare = dress.pads;   // the last cloth of the cushions: it comes back when they are divided again
+const second = () => dress.pads || (spare !== dress.body ? spare : byId(D.start.body) !== dress.body ? byId(D.start.body) : byId(D.start.pads)), mode = () => dress.pads ? (padsWithSeat ? 'both' : 'back') : 'one';
 const clothOf = part => (part === 'back' || (part === 'seat' && padsWithSeat)) && dress.pads || dress.body;
 async function textures(f) {
   if (!cache.has(f.id)) cache.set(f.id, loader.loadAsync(f.src).then(map => {
     map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.flipY = false; map.anisotropy = maxA;
-    const bump = map.clone(); bump.colorSpace = THREE.NoColorSpace; return { map, bump };
+    if (!f.relief) { const bump = map.clone(); bump.colorSpace = THREE.NoColorSpace; return { map, bump }; }
+    return loader.loadAsync(f.relief).then(bump => { bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.flipY = false; bump.anisotropy = maxA; return { map, bump }; });   // the height of the surface apart from its colour
   }).catch(e => { cache.delete(f.id); throw e; }));
   return cache.get(f.id);
 }
@@ -302,39 +324,119 @@ float k=clamp(vAO,0.,1.);k=mix(.22,1.,k);reflectedLight.indirectDiffuse*=k;refle
 sheenSpecularIndirect*=k;
 #endif`);
 }
+/* Long pile. The cover is drawn several more times, every layer a little higher than the one below, and in each layer only the strands that reach it are left (the relief picture is their height).
+   The highest layer goes first: the card does not work on what is hidden under it. The deeper, the darker, and evenly so: steps of light between the layers would show from afar as marks. The strands lie down the cloth. */
+let layers = matchMedia('(hover: none)').matches ? 9 : 14;
+function furry(sh) {
+  noGrid.call(this, sh); Object.assign(sh.uniforms, this.userData.pile);
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 grow;uniform float uLong,uMany;uniform vec2 uLean;varying float vHigh;')
+    .replace('#include <uv_vertex>', '#include <uv_vertex>\nvHigh=1.-(float(gl_InstanceID)+.5)/uMany;vMapUv-=uLean*vHigh*vHigh;vBumpMapUv-=uLean*vHigh*vHigh;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed+=grow*uLong*vHigh;');
+  sh.fragmentShader = sh.fragmentShader.replace(/vec4 cloth\(sampler2D t,vec2 uv\)\{[\s\S]*?\n\}/, 'vec4 cloth(sampler2D t,vec2 uv){return texture2D(t,uv);}')
+    .replace('#include <common>', '#include <common>\nvarying float vHigh;uniform float uRoot,uGain,uSharp,uMany;')
+    .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat hi=texture2D(bumpMap,vBumpMapUv,uSharp).r;if(hi<vHigh)discard;')
+    .replace('#include <opaque_fragment>', 'outgoingLight*=uGain*mix(uRoot,1.,min(hi,vHigh+1./uMany));\n#include <opaque_fragment>');
+}
+function pile(s, part) {   // made when such a cloth is first put on
+  const x = s.skin[part]; if (x.userData.pile) return x.userData.pile;
+  const g = x.geometry, P = g.attributes.position, N = g.attributes.normal, at = new Map(), sum = [], who = [], v = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++) { const k = (Math.round(P.getX(i) * 4000) + 16384) * 1073741824 + (Math.round(P.getY(i) * 4000) + 16384) * 32768 + Math.round(P.getZ(i) * 4000) + 16384; if (!at.has(k)) { at.set(k, sum.length); sum.push(new THREE.Vector3()); } const j = at.get(k); sum[j].add(v.fromBufferAttribute(N, i)); who.push(j); }
+  const grow = new Float32Array(P.count * 3); who.forEach((j, i) => v.copy(sum[j]).normalize().toArray(grow, i * 3));   // one direction for all corners that meet in a point: no gaps along the seams
+  const q = new THREE.InstancedBufferGeometry(); q.index = g.index; for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setAttribute('grow', new THREE.BufferAttribute(grow, 3));
+  const old = s.mats[part], mat = new THREE.MeshPhysicalMaterial({ aoMap: old.aoMap, aoMapIntensity: 1, metalness: 0, specularIntensity: 1 });
+  mat.userData = { baked: old.userData.baked, mix: { value: 0 }, pile: { uLong: { value: 0 }, uMany: { value: 1 }, uLean: { value: new THREE.Vector2() }, uRoot: { value: .3 }, uGain: { value: 1 }, uSharp: { value: -.6 } } };
+  mat.onBeforeCompile = furry; mat.customProgramCacheKey = () => 'pile' + old.userData.baked; mat.emissive.set(1, 1, 1); mat.emissiveIntensity = 0;
+  const m = new THREE.Mesh(q, mat); m.raycast = () => {}; m.receiveShadow = true; m.userData.part = part; x.add(m); return x.userData.pile = m;
+}
+// the card keeps the last few fabrics, the rest are sent to it again when they are needed: a phone has little memory
+const onCard = []; function forget(worn) {
+  for (const f of worn) { const i = onCard.indexOf(f.id); if (i >= 0) onCard.splice(i, 1); onCard.unshift(f.id); }
+  for (const id of onCard.splice(5)) cache.get(id)?.then(t => { if (!onCard.includes(id)) { t.map.dispose(); t.bump.dispose(); } });
+}
+function put(s, k, f, t, plain) {   // plain: without the pile, for the small pictures
+    const m = s.mats[k], c = new THREE.Color().setRGB(f.mean[0] / 255, f.mean[1] / 255, f.mean[2] / 255, THREE.SRGBColorSpace);
+    const h = plain ? null : f.pile, p = h ? pile(s, k) : s.skin[k].userData.pile; if (p) p.visible = !!h; lay(f, t);
+    for (const q of h ? [m, p.material] : [m]) {
+      q.map = t.map; q.bumpMap = t.bump; q.bumpScale = f.bump; q.roughness = f.rough;
+      q.sheen = f.sheen; q.sheenRoughness = f.sheenRough; q.sheenColor.copy(c).lerp(new THREE.Color(1, 1, 1), .18); q.userData.mix.value = f.mix ? 1 : 0;
+    }
+    m.color.setScalar(h ? h.root : 1); if (!h) return; m.sheen = .001; m.bumpScale = 0;   // the ground under the pile; not zero: without any sheen the card would build another program and the picture would stop
+    const u = p.material.userData.pile; u.uLong.value = h.long; u.uRoot.value = h.root; u.uGain.value = h.gain; u.uSharp.value = h.sharp ?? -.6; u.uLean.value.set(0, h.lean / f.m); u.uMany.value = p.geometry.instanceCount = layers;
+  }
+let tick = 0, drawn = 0, then = 0, calm = 0, pace = 0;   // if the device does not keep up with the pile, the pile gets thinner; only frames that follow each other are counted
+function keepUp(now) {
+  const next = tick - drawn === 1, d = now - then; drawn = tick; then = now; if (!next || layers <= 5 || !sofa || !Object.values(sofa.skin).some(x => x.userData.pile?.visible)) { calm = 0; return; }
+  pace = calm ? pace + (d - pace) * .12 : d; if (++calm > 24 && pace > 36) { layers = Math.max(5, layers - 3); calm = 0; refresh(); }
+}
 let turn = 0;
 async function refresh() {
   const my = ++turn, s = sofa, parts = Object.keys(s.mats); let got;
   try { got = await Promise.all(parts.map(k => textures(clothOf(k)))); } catch (e) { if (my === turn) say('Ткань не загрузилась. Проверьте связь и нажмите на неё ещё раз', true); return; }
   if (my !== turn || s !== sofa) return;
-  parts.forEach((k, i) => {
-    const m = s.mats[k], f = clothOf(k), t = got[i], c = new THREE.Color().setRGB(f.mean[0] / 255, f.mean[1] / 255, f.mean[2] / 255, THREE.SRGBColorSpace);
-    lay(f, t); m.map = t.map; m.bumpMap = t.bump; m.bumpScale = f.bump; m.roughness = f.rough;
-    m.sheen = f.sheen; m.sheenRoughness = f.sheenRough; m.sheenColor.copy(c).lerp(new THREE.Color(1, 1, 1), .18); m.userData.mix.value = f.mix ? 1 : 0;
-  });
-  ask();
+  if (parts.some(k => clothOf(k).pile && !s.skin[k].userData.pile)) {   // the first long pile on this sofa: the card prepares it while the old cloth is still in its place
+    parts.forEach((k, i) => { if (clothOf(k).pile) { const p = pile(s, k); p.visible = false; p.material.map = got[i].map; p.material.bumpMap = got[i].bump; p.material.sheen = .3; } });
+    await Promise.race([renderer.compileAsync(s.group, camera, scene).catch(() => {}), new Promise(r => setTimeout(r, 2500))]); if (my !== turn || s !== sofa) return;
+  }
+  parts.forEach((k, i) => put(s, k, clothOf(k), got[i]));
+  forget(new Set(parts.map(clothOf))); ask(); minis();
 }
-function wear(f, where = slot) { dress[where] = f; paint(); return refresh(); }
+/* three small sofas: each variant is put on for a moment and drawn in the corner of the big picture, copied, and everything is put back before the browser shows the frame */
+const frames = [...document.querySelectorAll('#modes canvas')], eye = new THREE.PerspectiveCamera(23, 248 / 152, .1, 20); let mini = 0, shown = '';
+async function minis() {
+  if (!hasPads()) return; const my = ++mini, s = sofa, a = dress.body, b = second(), key = a.id + '|' + b.id; if (key === shown) return; let A, B; try { [A, B] = await Promise.all([textures(a), textures(b)]); } catch { return; } if (my !== mini || s !== sofa || !s.group.parent) return;
+  const was = { ...lit }, env = scene.environment, w = 248 / renderer.getPixelRatio(), h = 152 / renderer.getPixelRatio(), size = renderer.getSize(new THREE.Vector2()), parts = Object.keys(s.mats), seen = floor.visible;
+  eye.position.set(Math.sin(-.5) * 4.35, 1.75, Math.cos(-.5) * 4.35); eye.lookAt(0, .36, 0); Object.assign(lit, MOODS.day); scene.environment = envs.day; glow(); floor.visible = false; renderer.shadowMap.autoUpdate = false; renderer.setScissorTest(true);
+  ['one', 'back', 'both'].forEach((m, i) => {
+    for (const k of parts) { const two = m !== 'one' && (k === 'back' || (k === 'seat' && m === 'both')); put(s, k, two ? b : a, two ? B : A, true); }
+    renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); renderer.render(scene, eye); const x = frames[i].getContext('2d'); x.clearRect(0, 0, 248, 152); x.drawImage(renderer.domElement, 0, renderer.domElement.height - 152, 248, 152, 0, 0, 248, 152);
+  });
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, size.x, size.y); renderer.shadowMap.autoUpdate = true; floor.visible = seen; Object.assign(lit, was); scene.environment = env; glow();
+  for (const k of parts) put(s, k, clothOf(k), clothOf(k) === a ? A : B); renderer.render(scene, camera); shown = key;
+}
+function divide(m) {   // a small sofa is pressed: the big one becomes the same
+  if (m === 'one') { spare = dress.pads || spare; dress.pads = null; slot = 'body'; } else { dress.pads = second(); padsWithSeat = m === 'both'; }
+  refresh(); choose(m === 'one' ? 'body' : 'pads');
+}
+function wear(f, where = slot) { dress[where] = f; paint(); if (root.dataset.ready) near(); return refresh(); }
+async function near() {   // a phone loads only what is asked for and the samples beside it, so that the next press answers at once
+  if (!D.fabrics[0].thumb) return; const f = slot === 'pads' ? dress.pads || dress.body : dress.body, i = D.fabrics.indexOf(f); for (const k of [i + 1, i - 1]) if (D.fabrics[k]) await textures(D.fabrics[k]).catch(() => {});
+}
 /* the choice below the sofa: which part, which cloth */
 const hasPads = () => sofa ? !!sofa.mats.back : !!D.models[0].pads, cap = t => t[0].toUpperCase() + t.slice(1);
 const say = (t, warn) => { const k = $('#kind'); k.textContent = t; k.classList.toggle('warn', !!warn); };   // a warning is shown on every screen
 function paint() {
-  const two = hasPads(), f = slot === 'pads' ? dress.pads : dress.body; $('#slots').classList.toggle('one', !two);
+  const two = hasPads() && !!dress.pads, f = slot === 'pads' ? dress.pads : dress.body; $('#slots').classList.toggle('one', !two); $('#modes').hidden = !hasPads(); document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode())));
   document.querySelectorAll('#slots button').forEach(b => {
-    const pads = b.dataset.slot === 'pads'; b.hidden = pads && !two; b.setAttribute('aria-pressed', String(b.dataset.slot === slot)); $('b', b).textContent = pads ? (dress.pads ? dress.pads.name : 'как диван') : dress.body.name;
+    const pads = b.dataset.slot === 'pads'; b.hidden = pads && !two; b.setAttribute('aria-pressed', String(b.dataset.slot === slot)); $('b', b).textContent = pads ? (dress.pads || dress.body).name : dress.body.name;
   });
   document.querySelectorAll('#sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id ? !!f && b.dataset.id === f.id : !f)));
-  $('#which').hidden = slot !== 'pads'; document.querySelectorAll('#which button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.seat === '1') === padsWithSeat)));
-  $('#same').hidden = slot !== 'pads'; $('#sw').setAttribute('aria-label', slot === 'pads' ? 'Ткань подушек' : 'Ткань дивана');
-  say(f ? cap(f.kind) + (f.real ? ', рисунок в настоящем размере' : '') : 'Подушки в той же ткани, что и диван');
+  $('#sw').setAttribute('aria-label', slot === 'pads' ? 'Ткань подушек' : 'Ткань дивана');
+  say(cap(f.kind) + (f.real === true ? ', рисунок в настоящем размере' : f.real ? ', размер примерный' : ''));
+  document.querySelectorAll('.grp').forEach(g => g.classList.toggle('on', !!f && g.dataset.type === f.type));
 }
 function reveal(now) {   // the chosen cloth must be in sight on a narrow screen
-  const sw = $('#sw'), a = $('#sw [aria-pressed=true]'); if (a) sw.scrollTo({ left: a.offsetLeft - sw.offsetLeft - (sw.clientWidth - a.offsetWidth) / 2, behavior: now || reduced ? 'auto' : 'smooth' });
+  const sw = $('#sw'), a = $('#sw [aria-pressed=true]'), low = $('.low'); if (!a) return;
+  if (sw.scrollWidth <= sw.clientWidth) {   // the phone lies on its side: the shelf goes down, and moves only when the chosen sample is out of sight
+    if (now) return; const r = a.getBoundingClientRect(), b = low.getBoundingClientRect(); if (low.scrollHeight > low.clientHeight + 4 && (r.top < b.top || r.bottom > b.bottom)) low.scrollTo({ top: r.top - b.top + low.scrollTop - low.clientHeight / 2, behavior: now || reduced ? 'auto' : 'smooth' }); return;
+  }
+  const x = a.offsetLeft - (sw.clientWidth - a.offsetWidth) / 2, end = room(); glide(x < 70 ? 0 : x > end - 70 ? end : x, now);   // near an end it goes to the very end
 }
+/* the shelf under the mouse: arrows, the wheel, and pulling it with the button pressed. A finger moves it without our help */
+const shelf = $('#shelf'), lane = $('#sw'), room = () => lane.scrollWidth - lane.clientWidth; let goal = null, pull = null;
+function edges() { shelf.classList.toggle('less', lane.scrollLeft > 6); shelf.classList.toggle('more', lane.scrollLeft < room() - 6); }
+function glide(x, now) { x = Math.max(0, Math.min(room(), x)); if (now || reduced) { goal = null; lane.scrollLeft = x; return; } if (goal === null) requestAnimationFrame(slide); goal = x; }
+function slide() { if (goal === null) return; const was = lane.scrollLeft, d = goal - was; lane.scrollLeft = Math.abs(d) < 1.5 ? goal : was + d * .2 + Math.sign(d) * .6; if (Math.abs(d) < 1.5 || lane.scrollLeft === was) goal = null; else requestAnimationFrame(slide); }
+lane.addEventListener('scroll', edges, { passive: true }); new ResizeObserver(edges).observe(lane);
+shelf.addEventListener('click', e => { const b = e.target.closest('.go'); if (b) glide((goal ?? lane.scrollLeft) + b.dataset.go * lane.clientWidth * .62); });
+lane.addEventListener('wheel', e => { if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || room() < 2) return; e.preventDefault(); glide((goal ?? lane.scrollLeft) + e.deltaY * (e.deltaMode ? 32 : 1.4)); }, { passive: false });
+lane.addEventListener('pointerdown', e => { goal = null; if (e.pointerType === 'mouse' && !e.button && room() > 2) pull = { x: e.clientX, from: lane.scrollLeft, on: false, v: 0, last: e.clientX }; });
+addEventListener('pointermove', e => { if (!pull) return; if (!e.buttons) { pull = null; lane.classList.remove('pulled'); return; } const d = e.clientX - pull.x; if (!pull.on && Math.abs(d) > 5) { pull.on = true; lane.classList.add('pulled'); } if (pull.on) { lane.scrollLeft = pull.from - d; pull.v = pull.v * .6 + (pull.last - e.clientX) * .4; pull.last = e.clientX; } });
+addEventListener('pointerup', () => { if (!pull) return; const p = pull; pull = null; if (!p.on) return; setTimeout(() => lane.classList.remove('pulled')); if (Math.abs(p.v) > 2) glide(lane.scrollLeft + p.v * 9); });
+lane.addEventListener('dragstart', e => e.preventDefault());
 let pulse = null;   // the chosen part answers with a short glow
 function choose(name) {
-  if (name === 'pads' && !hasPads()) return; slot = name; paint(); reveal(); if (reduced) return; if (pulse) pulse.mats.forEach(m => { m.emissiveIntensity = 0; });
-  pulse = { t0: performance.now(), mats: Object.entries(sofa.mats).filter(([k]) => (k === 'back' || (k === 'seat' && padsWithSeat)) === (name === 'pads')).map(([, m]) => m) }; ask();
+  if (name === 'pads' && !(hasPads() && dress.pads)) name = 'body'; slot = name; paint(); reveal(); if (reduced) return; if (pulse) pulse.mats.forEach(m => { m.emissiveIntensity = 0; });
+  pulse = { t0: performance.now(), mats: Object.entries(sofa.mats).filter(([k]) => !dress.pads || (k === 'back' || (k === 'seat' && padsWithSeat)) === (name === 'pads')).flatMap(([k, m]) => [m, sofa.skin[k].userData.pile?.material].filter(Boolean)) }; ask();
 }
 const ray = new THREE.Raycaster(); let press = null;
 renderer.domElement.addEventListener('pointerdown', e => { press = press || !e.isPrimary ? null : { x: e.clientX, y: e.clientY, t: performance.now() }; });
@@ -353,7 +455,7 @@ async function fetched(m) {
 }
 async function load(m) {
   const g = await new GLTFLoader().parseAsync(m.url ? await fetched(m) : bytes(m.glb), ''); m.glb = null;
-  const o = g.scene, box = new THREE.Box3().setFromObject(o), mid = box.getCenter(new THREE.Vector3()), group = new THREE.Group(), s = { m, group, mats: {} };
+  const o = g.scene, box = new THREE.Box3().setFromObject(o), mid = box.getCenter(new THREE.Vector3()), group = new THREE.Group(), s = { m, group, mats: {}, skin: {} };
   o.position.set(-mid.x, -box.min.y, -mid.z); group.add(o);
   o.traverse(x => {
     if (x.isLight) x.visible = false;
@@ -362,7 +464,7 @@ async function load(m) {
     if (/fabric/.test(x.name)) {
       const baked = !!x.geometry.attributes._ao;
       const part = /^(seat|back)_/.test(x.name) ? x.name.slice(0, 4) : 'sofa', mat = x.material = new THREE.MeshPhysicalMaterial({ aoMap: x.material.aoMap || null, aoMapIntensity: 1, metalness: 0, specularIntensity: 1 });
-      mat.userData = { baked, mix: { value: 0 } }; mat.onBeforeCompile = noGrid; mat.customProgramCacheKey = () => 'cloth' + baked; mat.emissive.set(1, 1, 1); mat.emissiveIntensity = 0; s.mats[part] = mat; x.userData.part = part;
+      mat.userData = { baked, mix: { value: 0 } }; mat.onBeforeCompile = noGrid; mat.customProgramCacheKey = () => 'cloth' + baked; mat.emissive.set(1, 1, 1); mat.emissiveIntensity = 0; s.mats[part] = mat; s.skin[part] = x; x.userData.part = part;
     }
   });
   const map = m.floor ? await loader.loadAsync(m.floor.src) : new THREE.CanvasTexture(oval), [w, d] = m.floor ? m.floor.size : [2.75, 1.5];
@@ -376,7 +478,7 @@ async function show(id, first) {
   let s; try { [s] = await Promise.all([sofas.get(id), ...new Set([dress.body, dress.pads].filter(Boolean))].map((x, i) => i ? textures(x) : x)); }   // the old sofa stays until the new one is dressed
   catch (e) { if (first) throw e; if (my === call) { press(sofa.m.id); say('Диван не загрузился. Проверьте связь и нажмите ещё раз', true); } return; }
   if (my !== call) return; if (sofa) scene.remove(sofa.group); sofa = s; $('#credit').textContent = m.credit; if (!s.mats.back) slot = 'body'; paint(); reveal(first); await refresh(); if (my !== call) return;
-  scene.add(s.group); shades(); controls.target.set(0, m.look, 0); intro = null; fit(); aim(reduced ? m.turn : m.turn - (first ? .55 : .2)); hold(); controls.update();
+  scene.add(s.group); shades(); shown = ''; minis(); controls.target.set(0, m.look, 0); intro = null; fit(); aim(reduced ? m.turn : m.turn - (first ? .55 : .2)); hold(); controls.update();
   if (!reduced) intro = { t0: performance.now(), from: m.turn - (first ? .55 : .2), to: m.turn };
 }
 const theme = $('meta[name=theme-color]');
@@ -386,38 +488,39 @@ renderer.setAnimationLoop(now => {
   if (intro) { const k = Math.min(1, (now - intro.t0) / 1700), e = 1 - Math.pow(1 - k, 4); aim(intro.from + (intro.to - intro.from) * e); hold(); need = true; if (k === 1) intro = null; }
   if (fade) fading(now);
   if (pulse) { const k = Math.min(1, (now - pulse.t0) / 750); pulse.mats.forEach(m => { m.emissiveIntensity = .07 * Math.sin(Math.PI * Math.sqrt(k)); }); need = true; if (k === 1) { pulse.mats.forEach(m => { m.emissiveIntensity = 0; }); pulse = null; } }
-  move();
-  if (need) { need = false; renderer.render(scene, camera); }
+  move(); tick++;
+  if (need) { need = false; renderer.render(scene, camera); keepUp(now); }
 });
 renderer.domElement.addEventListener('pointerdown', () => { intro = null; });
 renderer.domElement.addEventListener('wheel', () => { intro = null; }, { passive: true });
 
 if (matchMedia('(hover: none)').matches) $('#hint').textContent = 'Нажмите на подушку или на диван и выберите ткань';
-$('#sw').innerHTML = '<button type="button" class="same" id="same" aria-pressed="false" hidden>Как диван</button>' + D.fabrics.map(f => `<button type="button" data-id="${f.id}" aria-pressed="false" aria-label="${f.name}, ${f.kind}" title="${f.name}" style="background-color:rgb(${f.mean});background-image:url(${f.thumb || f.src})"></button>`).join('');
-$('#sw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { wear(b.dataset.id ? D.fabrics.find(f => f.id === b.dataset.id) : null); reveal(); } });
+$('#sw').innerHTML = [...new Set(D.fabrics.map(f => f.type))].map(t => { const all = D.fabrics.filter(f => f.type === t);
+  return `<div class="grp" role="group" aria-label="${t}" data-type="${t}" style="--n:${all.length}"><h2>${t}</h2><div>` + all.map(f => `<button type="button" data-id="${f.id}" aria-pressed="false" aria-label="${f.name}, ${f.kind}" title="${f.name}" style="background-color:rgb(${f.mean});background-image:url(${f.thumb || f.src})"></button>`).join('') + '</div></div>'; }).join('');
+$('#sw').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !lane.classList.contains('pulled')) { wear(b.dataset.id ? D.fabrics.find(f => f.id === b.dataset.id) : null); reveal(); } });
 document.querySelector('.fon').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; root.dataset.fon = b.dataset.fon;
   document.querySelectorAll('.fon button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   shades();
 });
 $('#mood').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMood(b.dataset.mood); });
-$('#which').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { padsWithSeat = b.dataset.seat === '1'; refresh(); choose('pads'); } });
+$('#modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) divide(b.dataset.mode); });
 $('#slots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.dataset.slot); });
 // on narrow and low screens the choice of furniture lives on the picture itself
 const tight = matchMedia('(max-width: 899px), (max-height: 560px)'), dock = () => (tight.matches ? stage : $('.right')).prepend($('#kinds')); dock(); tight.addEventListener('change', dock);
 $('#kinds').innerHTML = D.models.map(m => `<button type="button" data-id="${m.id}" aria-pressed="false"><span>${m.name}</span></button>`).join('');
 $('#kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.id); });
-$('#credit').textContent = D.models[0].credit; paint(); reveal(true);   // the words stand in their places before the sofa comes
+$('#credit').textContent = D.models[0].credit; paint(); reveal(true); edges();   // the words stand in their places before the sofa comes
 show(D.models[0].id, true).then(async () => {
   $('#msg').hidden = true; root.dataset.ready = '1'; const c = navigator.connection; if (!D.fabrics[0].thumb || (c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))) return;
   // the rest comes quietly, one by one, so that the next press answers at once
-  try { for (const f of D.fabrics) await textures(f); for (const m of D.models) if (!sofas.has(m.id)) sofas.set(m.id, load(m).catch(e => { sofas.delete(m.id); throw e; })); await Promise.all(sofas.values()); root.dataset.all = '1'; } catch { /* it will be asked for again when needed */ }
+  try { if (matchMedia('(hover: none)').matches) await near(); else for (const f of D.fabrics) await textures(f); for (const m of D.models) if (!sofas.has(m.id)) sofas.set(m.id, load(m).catch(e => { sofas.delete(m.id); throw e; })); await Promise.all(sofas.values()); root.dataset.all = '1'; } catch { /* it will be asked for again when needed */ }
 }, () => { $('#msg').textContent = 'Диван не загрузился. Проверьте связь и обновите страницу'; });
-renderer.domElement.addEventListener('webglcontextrestored', () => { rooms(); scene.environment = envs[mood]; ask(); });
+renderer.domElement.addEventListener('webglcontextrestored', () => { rooms(); scene.environment = envs[mood]; ask(); shown = ''; minis(); });
 document.addEventListener('visibilitychange', ask);
 new ResizeObserver(fit).observe(stage);
 // for the checks only
-window.TRIAL_CHECK = { setMood, hold, reach, free: v => { free = v; }, get real() { return real; }, get mood() { return mood; }, eve: o => { Object.assign(MOODS.eve, o); setMood('eve', true); }, THREE, scene, camera, controls, renderer, ask, wear: f => { dress.pads = null; slot = 'body'; return wear(f, 'body'); }, pair: (a, b, seat = padsWithSeat) => { padsWithSeat = seat; dress.body = D.fabrics.find(f => f.id === a); dress.pads = b ? D.fabrics.find(f => f.id === b) : null; paint(); return refresh(); }, get dress() { return { slot, body: dress.body.id, pads: dress.pads && dress.pads.id }; }, show, get sofa() { return sofa; }, stop: () => { intro = null; }, tone: t => { renderer.toneMapping = THREE[t]; Object.values(sofa.mats).forEach(m => { m.needsUpdate = true; }); ask(); }, light: (e, s) => { scene.environmentIntensity = e; sun.intensity = s; ask(); },
+window.TRIAL_CHECK = { set layers(v) { layers = v; refresh(); }, get layers() { return layers; }, refresh, setMood, hold, reach, free: v => { free = v; }, get real() { return real; }, get mood() { return mood; }, eve: o => { Object.assign(MOODS.eve, o); setMood('eve', true); }, THREE, scene, camera, controls, renderer, ask, wear: f => { dress.pads = null; slot = 'body'; return wear(f, 'body'); }, pair: (a, b, seat = padsWithSeat) => { padsWithSeat = seat; dress.body = D.fabrics.find(f => f.id === a); dress.pads = b ? D.fabrics.find(f => f.id === b) : null; paint(); return refresh(); }, divide, get dress() { return { slot, body: dress.body.id, pads: dress.pads && dress.pads.id }; }, show, get sofa() { return sofa; }, stop: () => { intro = null; }, tone: t => { renderer.toneMapping = THREE[t]; Object.values(sofa.mats).forEach(m => { m.needsUpdate = true; }); ask(); }, light: (e, s) => { scene.environmentIntensity = e; sun.intensity = s; ask(); },
   gpu: () => { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } };
 </script>
 </body>
