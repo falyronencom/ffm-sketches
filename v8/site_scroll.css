@@ -1,0 +1,50 @@
+.scene{display:contents}
+.lay{display:none}
+
+.motion.scr .rv{opacity:1;transition:none}
+.motion.scr [data-u]{transition:opacity 1.1s ease var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.motion.scr [data-u]:not(.seen){opacity:0;transform:translate3d(0,26px,0)}
+.motion.scr .rail:not(.seen) .card{opacity:0;transform:translate3d(56px,0,0)}
+.motion.scr .rail.opening .card{transition:opacity .9s ease calc(var(--i,8)*55ms),transform 1.2s var(--ease) calc(var(--i,8)*55ms)}
+
+@keyframes grow{from{transform:scale(var(--small,.7))}to{transform:none}}
+@keyframes corners{from{border-radius:44px}to{border-radius:0}}
+@keyframes window{from{transform:scale(1.24)}to{transform:none}}
+@supports (animation-timeline:view()){
+  .motion.scr :is(.show-v,.tasks-ph){view-timeline:--ph block;overflow:clip;animation:grow linear both,corners linear both;animation-timeline:--ph,--ph;animation-range:cover 4% cover 50%,cover 14% cover 52%}
+  .motion.scr .tasks-ph img{animation:window linear both;animation-timeline:--ph;animation-range:cover 4% cover 56%}
+}
+@media(max-width:899px){.motion.scr :is(.show-v,.tasks-ph){--small:.84}}
+@media(min-width:900px){
+  @supports (animation-timeline:view()){.motion.scr .show-v .show-t{animation:window linear both;animation-timeline:--ph;animation-range:cover 4% cover 50%}}
+}
+
+.sf:nth-of-type(1){--n:0}.sf:nth-of-type(2){--n:1}.sf:nth-of-type(3){--n:2}.sf:nth-of-type(4){--n:3}.sf:nth-of-type(5){--n:4}
+.sf:nth-of-type(6){--n:5}.sf:nth-of-type(7){--n:6}.sf:nth-of-type(8){--n:7}.sf:nth-of-type(9){--n:8}
+@keyframes dress{from{transform:translate3d(0,-101%,0)}to{transform:none}}
+@keyframes label-in{from{opacity:0}}
+@keyframes shade-in{from{opacity:.25}}
+@supports (animation-timeline:view()){
+  .motion.scr .scene{display:block;view-timeline:--scene block}
+  .motion.scr .scene::after{content:"";display:block;height:75svh}
+  .motion.scr .scene>.colour{position:sticky;top:min(0px,calc(100svh - var(--h,100svh)))}
+  .motion.scr .stage .sf,.motion.scr .stage.pre .sf{animation:none;opacity:1}
+  .motion.scr .stage:not(.set) .sf img:not(.nw){animation:dress cubic-bezier(.3,0,.3,1) both;animation-timeline:--scene;animation-range:contain calc(-34% + var(--n)*9%) contain calc(12% + var(--n)*9%)}
+  .motion.scr .stage:not(.set) .sf::after{animation:shade-in linear both;animation-timeline:--scene;animation-range:contain calc(-34% + var(--n)*9%) contain calc(12% + var(--n)*9%)}
+  .motion.scr .stage:not(.set) .sf-n{animation:label-in linear both;animation-timeline:--scene;animation-range:contain calc(4% + var(--n)*9%) contain calc(14% + var(--n)*9%)}
+}
+
+@media(min-width:900px){
+  .motion.scr .slide{transition:none}
+  .motion.scr .slide.was{opacity:1;visibility:visible;z-index:0}
+  .motion.scr .lay{display:block;position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+  .motion.scr .show-cap{transition:opacity .35s var(--ease),transform .6s var(--ease)}
+  .motion.scr .show-cap.sw{transform:translate3d(-34px,0,0)}
+}
+@media(max-width:899px){
+  @keyframes under{to{translate:62% 0;opacity:.3}}
+  @supports (animation-timeline:view()){
+    .motion.scr .slide{view-timeline:--slide inline;view-timeline-inset:var(--pad) 0px}
+    .motion.scr .slide img{animation:under linear both;animation-timeline:--slide;animation-range:exit 0% exit 100%}
+  }
+}

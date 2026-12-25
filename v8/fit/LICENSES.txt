@@ -1,0 +1,5 @@
+Corner sofa: (c) Amazon.com, Amazon Berkeley Objects, item B07L8T38ND, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: upholstery split into parts and laid out anew, textures replaced.
+Bed, armchair, chair: (c) Amazon.com, Amazon Berkeley Objects, items B07B4YNHPQ, B07QBMQCP1, B07QFRSG35, CC BY 4.0. Changed: upholstery split into parts and laid out anew, textures replaced, parts that are not seen removed.
+Curved sofa: GlamVelvetSofa, (c) 2021 Wayfair, LLC, CC BY 4.0, from KhronosGroup/glTF-Sample-Assets. Changed: upholstery replaced.
+three.js 0.188.0: MIT, js/LICENSE-three.txt.
+Photographs of the fabrics belong to Fabric's.
