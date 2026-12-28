@@ -3,8 +3,11 @@
 .motion.scr .rv{opacity:1;transition:none}
 .motion.scr [data-u]{transition:opacity 1.1s ease var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
 .motion.scr [data-u]:not(.seen){opacity:0;transform:translate3d(0,26px,0)}
-.motion.scr .rail:not(.seen) .card{opacity:0;transform:translate3d(56px,0,0)}
-.motion.scr .rail.opening .card{transition:opacity .9s ease calc(var(--i,8)*55ms),transform 1.2s var(--ease) calc(var(--i,8)*55ms)}
+
+.motion.scr .rail:not(.seen) .card{opacity:0}
+.motion.scr .rail.opening .card{transition:opacity .9s ease calc(var(--i,8)*55ms),transform .55s var(--spring)}
+@keyframes card-show{from{opacity:0}}
+.motion.scr #rails.fresh .card{animation-name:card-show}
 
 @keyframes grow{from{transform:scale(.7)}to{transform:none}}
 @keyframes corners{from{border-radius:44px}to{border-radius:0}}
