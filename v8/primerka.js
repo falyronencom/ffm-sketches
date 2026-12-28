@@ -86,7 +86,7 @@
   }
   function enter(name, label, then) {
     on = true; after = then || null;
-    if (!frame) { frame = el('iframe', 'pr-frame'); frame.title = 'Примерка на мебели'; const id = `${slug(name)}-${String(label).replace(/^0+(?=\d)/, '').toLowerCase()}`; frame.src = `${PAGE}?in=site&s=2dbe9208&v=${window.FIT_GIFT || `corner.${id}.${id}.one.day.${fon()}`}`; room.prepend(frame); }
+    if (!frame) { frame = el('iframe', 'pr-frame'); frame.title = 'Примерка на мебели'; const id = `${slug(name)}-${String(label).replace(/^0+(?=\d)/, '').toLowerCase()}`; frame.src = `${PAGE}?in=site&s=3022abe3&v=${window.FIT_GIFT || `corner.${id}.${id}.one.day.${fon()}`}`; room.prepend(frame); }
     else tell({ one: slug(name), n: label, fon: fon() });
     face(); if (ready && after) { after(); after = null; }
   }

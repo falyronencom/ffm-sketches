@@ -14,28 +14,24 @@
   watch($$('[data-u]'), '-7%', e => e.classList.add('seen'));
   watch($$('.rail'), '-26%', e => { e.classList.add('seen', 'opening'); setTimeout(() => e.classList.remove('opening'), 1900); });
 
-  const colour = $('#colour'), stage = $('#chair-fig');
-  if (colour && stage && !colour.hidden) {
-    const scene = document.createElement('div');
-    scene.className = 'scene';
-    colour.before(scene);
-    scene.append(colour);
-    new ResizeObserver(() => colour.style.setProperty('--h', colour.offsetHeight + 'px')).observe(colour);
-    colour.style.setProperty('--h', colour.offsetHeight + 'px');
+  watch($$('.show-v,.tasks-ph'), '-20%', e => e.classList.add('seen'));
 
-    $$('#chair-colors,#chair-kind').forEach(e => e.addEventListener('click', () => stage.classList.add('set')));
+  const stage = $('#chair-fig');
+  if (stage) {
+    const plain = () => stage.classList.remove('bare', 'dress');
+    stage.classList.add('bare');
 
-    const dressed = behavior => scrollTo({ top: scrollY + scene.getBoundingClientRect().bottom - innerHeight, behavior });
-    if (CSS.supports('animation-timeline:view()')) {
-      document.addEventListener('click', e => {
-        const a = e.target.closest?.('a[href$="#colour"]');
-        if (!a || a.pathname !== location.pathname || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        dressed('smooth');
-        try { history.pushState(null, '', '#colour'); } catch { /* страница открыта с диска */ }
-      });
-      if (location.hash === '#colour') addEventListener('load', () => dressed('instant'));
-    }
+    $$('#chair-colors,#chair-kind').forEach(e => e.addEventListener('click', plain, true));
+    const io = new IntersectionObserver(got => got.forEach(async e => {
+      if (e.intersectionRatio < 0.5) return;
+      io.disconnect();
+      if (e.boundingClientRect.bottom < 0) { plain(); return; }
+      await Promise.race([Promise.all($$('.sf img', stage).map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
+      if (!stage.classList.contains('bare')) return;
+      stage.classList.replace('bare', 'dress');
+      setTimeout(plain, 2400);
+    }), { rootMargin: '1000000px 0px -12% 0px', threshold: 0.5 });
+    io.observe(stage);
   }
 
   const track = $('#show-track');
